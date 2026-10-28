@@ -1,0 +1,11 @@
+.tools/
+.runtime/
+**/target/
+web/node_modules/
+web/dist/
+.env
+*.log
+evaluation/results/
+docs/screenshots/
+.idea/
+*.iml

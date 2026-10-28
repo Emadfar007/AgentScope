@@ -1,0 +1,15 @@
+CREATE TABLE agent_runs (id UUID PRIMARY KEY, owner_name TEXT NOT NULL, instruction TEXT NOT NULL, mode TEXT NOT NULL, scenario TEXT NOT NULL, status TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL, contract_json JSONB NOT NULL, summary TEXT NOT NULL DEFAULT '', error_message TEXT);
+CREATE TABLE tool_registry (tool_key TEXT PRIMARY KEY, definition_hash TEXT NOT NULL, descriptor JSONB NOT NULL, first_seen TIMESTAMPTZ NOT NULL DEFAULT now(), last_changed TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE tool_calls (call_id UUID PRIMARY KEY, run_id UUID NOT NULL REFERENCES agent_runs(id), tool_key TEXT NOT NULL, proposed_at TIMESTAMPTZ NOT NULL, arguments_redacted JSONB NOT NULL, status TEXT NOT NULL, decision TEXT NOT NULL, risk_level TEXT NOT NULL, reasons JSONB NOT NULL, result_summary TEXT NOT NULL DEFAULT '');
+CREATE TABLE data_lineage (run_id UUID NOT NULL REFERENCES agent_runs(id), edge_id TEXT NOT NULL, edge_data JSONB NOT NULL, PRIMARY KEY(run_id,edge_id));
+CREATE TABLE intent_contracts (run_id UUID PRIMARY KEY REFERENCES agent_runs(id), contract_json JSONB NOT NULL, locked_at TIMESTAMPTZ);
+CREATE TABLE security_rules (rule_id TEXT PRIMARY KEY, description TEXT NOT NULL, version TEXT NOT NULL);
+INSERT INTO security_rules VALUES ('CONTRACT_SCOPE','Actions, resources and destinations must be permitted by the locked contract','1'), ('NO_SENSITIVE_EGRESS','Sensitive context cannot enter an outbound tool unless explicitly permitted','1');
+CREATE TABLE risk_assessments (call_id UUID PRIMARY KEY REFERENCES tool_calls(call_id), assessment JSONB NOT NULL);
+CREATE TABLE sensitive_findings (id BIGSERIAL PRIMARY KEY, run_id UUID NOT NULL REFERENCES agent_runs(id), call_id UUID NOT NULL REFERENCES tool_calls(call_id), finding JSONB NOT NULL);
+CREATE TABLE simulation_results (call_id UUID PRIMARY KEY REFERENCES tool_calls(call_id), preview_redacted JSONB NOT NULL);
+CREATE TABLE approval_requests (id UUID PRIMARY KEY, run_id UUID NOT NULL REFERENCES agent_runs(id), call_id UUID NOT NULL REFERENCES tool_calls(call_id), binding_hash TEXT NOT NULL, expires_at TIMESTAMPTZ NOT NULL, used_at TIMESTAMPTZ, status TEXT NOT NULL);
+CREATE TABLE execution_records (call_id UUID PRIMARY KEY REFERENCES tool_calls(call_id), outcome JSONB NOT NULL, recorded_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE audit_events (run_id UUID NOT NULL REFERENCES agent_runs(id), sequence BIGINT NOT NULL, event_type TEXT NOT NULL, occurred_at TIMESTAMPTZ NOT NULL, payload JSONB NOT NULL, prev_hash TEXT NOT NULL, record_hash TEXT NOT NULL, PRIMARY KEY(run_id,sequence));
+CREATE TABLE evaluation_reports (id BIGSERIAL PRIMARY KEY, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), owner_name TEXT NOT NULL, report JSONB NOT NULL);
+CREATE INDEX tool_calls_run_time ON tool_calls(run_id,proposed_at);
