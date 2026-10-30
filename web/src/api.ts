@@ -5,7 +5,7 @@ export interface ToolId { server: string; name: string }
 export interface Tool { id: ToolId; description: string; capabilities: string[]; definitionHash: string }
 export interface SystemInfo { liveAvailable: boolean; provider: string; model: string; policyAvailable: boolean; tools: Tool[]; versions: Record<string, string> }
 export interface Contract { runId: string; originalInstruction: string; allowedActions: string[]; allowedResources: string[]; allowedDestinations: string[]; prohibitedActions: string[]; allowSensitiveOutbound: boolean; confirmedByUser: boolean; lockedAt: string | null }
-export interface Run { id: string; instruction: string; mode: Mode; status: string; createdAt: string; contract: Contract; summary?: string; error?: string }
+export interface Run { id: string; instruction: string; mode: Mode; scenario?: string; status: string; createdAt: string; contract: Contract; summary?: string; error?: string }
 export interface Reason { code: string; message: string; evidenceIds?: string[] }
 export interface Call { callId: string; toolId: ToolId; arguments: Record<string, unknown>; status: string; decision: Decision; riskLevel: string; reasons: Reason[]; proposedAt: string; resultSummary?: string }
 export interface Graph { nodes: { id: string; label: string; kind: string }[]; edges: { id: string; source: string; target: string; type: string; similarity?: number }[] }

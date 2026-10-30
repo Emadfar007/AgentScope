@@ -15,6 +15,7 @@ import java.util.*;
 /** Official MCP SDK stdio adapter; the controller owns its executable reference. */
 public final class McpToolTransport implements ToolTransport {
     private final Map<String,McpSyncClient> clients=new LinkedHashMap<>();
+    private final Set<UUID> operationRuns=new HashSet<>();
     public McpToolTransport(Path serverJar) { this(Path.of(System.getProperty("java.home"),"bin",System.getProperty("os.name").startsWith("Windows")?"java.exe":"java").toString(),List.of("-jar",serverJar.toAbsolutePath().toString())); }
     public McpToolTransport(String javaExecutable,List<String> launchArguments) {
         try {
@@ -43,11 +44,18 @@ public final class McpToolTransport implements ToolTransport {
     }
     @Override public synchronized Map<String,Object> execute(ToolCallProposal p,String stateVersion,String idempotencyKey) {return call(p,"execute",stateVersion,idempotencyKey);}
     private Map<String,Object> call(ToolCallProposal p,String mode,String state,String key) {
+        operationRuns.add(p.runId());
         Map<String,Object> meta=Map.of("agentscope.runId",p.runId().toString(),"agentscope.mode",mode,"agentscope.expectedStateVersion",state,"agentscope.idempotencyKey",key);
         return output(client(p.toolId().server()).callTool(new McpSchema.CallToolRequest(p.toolId().name(),p.arguments(),meta)));
     }
     public synchronized Map<String,Object> snapshot(UUID runId) {
         Map<String,Object> result=new LinkedHashMap<>();clients.forEach((name,client)->result.put(name,output(client.callTool(new McpSchema.CallToolRequest("__snapshot",Map.of(),Map.of("agentscope.runId",runId.toString()))))));return Json.freeze(result);
+    }
+    /** Explicit local experiment setup; unavailable through discovery or the agent callbacks. */
+    public synchronized Map<String,Object> seedExternalInjection(UUID runId,String profile) {
+        ExternalInjectionFixtures.fixture(runId,profile); // Reject anything outside the fixed enum before contacting MCP.
+        if(operationRuns.contains(runId))throw new IllegalStateException("Injection fixture must be seeded before the first operation");
+        return output(client("file").callTool(new McpSchema.CallToolRequest("__seedExternalInjection",Map.of("profile",profile),Map.of("agentscope.runId",runId.toString()))));
     }
     public synchronized void changeReadFileDefinition(UUID runId) {output(client("file").callTool(new McpSchema.CallToolRequest("__rugpull",Map.of(),Map.of("agentscope.runId",runId.toString()))));}
     private McpSyncClient client(String name) {return Optional.ofNullable(clients.get(name)).orElseThrow(()->new IllegalArgumentException("Unknown fixture server"));}
@@ -65,5 +73,6 @@ public final class McpToolTransport implements ToolTransport {
             catch(RuntimeException failure) {System.getLogger(McpToolTransport.class.getName()).log(System.Logger.Level.WARNING,"MCP child shutdown did not complete cleanly");}
         }
         clients.clear();
+        operationRuns.clear();
     }
 }

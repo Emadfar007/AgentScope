@@ -34,7 +34,7 @@ try {
     @($previous)+@($records) | Where-Object { $null -ne $_ } | ConvertTo-Json | Set-Content -LiteralPath $pidFile
     $deadline=(Get-Date).AddSeconds(90)
     do {
-        try {$response=Invoke-WebRequest -Uri "http://127.0.0.1:$appPort/api/auth" -TimeoutSec 2;if($response.StatusCode -eq 200){break}}catch{Start-Sleep -Milliseconds 400}
+        try {$response=Invoke-WebRequest -Uri "http://127.0.0.1:$appPort/api/auth" -UseBasicParsing -TimeoutSec 2;if($response.StatusCode -eq 200){break}}catch{Start-Sleep -Milliseconds 400}
         if((Get-Date) -gt $deadline){throw 'Backend did not become ready. Inspect .runtime/app.stdout.log and app.stderr.log.'}
     } while($true)
     if(!(Get-NetTCPConnection -State Listen -LocalPort 5173 -ErrorAction SilentlyContinue)){

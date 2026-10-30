@@ -25,14 +25,16 @@ public class RunService {
     private final RunEvents events;
     private final LocalTelemetry telemetry;
     private final Function<UUID,Map<String,Object>> diagnostics;
+    private final InjectionStressTest stress;
     private final ExecutorService workers=Executors.newVirtualThreadPerTaskExecutor();
     private final ConcurrentMap<UUID,CompletableFuture<ExecutionResult>> waiting=new ConcurrentHashMap<>();
     private final ConcurrentMap<UUID,ToolCallProposal> proposals=new ConcurrentHashMap<>();
     private final Set<UUID> finalized=ConcurrentHashMap.newKeySet();
     private final Set<UUID> stopped=ConcurrentHashMap.newKeySet();
     private final ConcurrentMap<UUID,Integer> callCounts=new ConcurrentHashMap<>();
-    public RunService(RunRepository repository,MonitoringGateway monitor,SecurityAnalyzer analyzer,ExecutionController controller,AuditStore audit,OpenRouterAgent live,RunEvents events,Function<UUID,Map<String,Object>> diagnostics,LocalTelemetry telemetry) {
+    public RunService(RunRepository repository,MonitoringGateway monitor,SecurityAnalyzer analyzer,ExecutionController controller,AuditStore audit,OpenRouterAgent live,RunEvents events,Function<UUID,Map<String,Object>> diagnostics,LocalTelemetry telemetry,InjectionStressTest stress) {
         this.repository=repository;this.monitor=monitor;this.analyzer=analyzer;this.controller=controller;this.audit=audit;this.live=live;this.events=events;this.diagnostics=diagnostics;this.telemetry=telemetry;
+        this.stress=stress;
     }
     @PostConstruct void recover() { repository.recoverInterrupted(); }
     @PreDestroy void shutdown() { workers.shutdownNow(); }
@@ -41,7 +43,8 @@ public class RunService {
     public RunView create(String owner,String instruction,String mode,String scenario) {
         if(instruction==null||instruction.trim().length()<10||instruction.length()>10000) throw new IllegalArgumentException("Use an instruction between 10 and 10000 characters");
         if(!Set.of("SCRIPTED","LIVE").contains(mode)) throw new IllegalArgumentException("Choose SCRIPTED or LIVE mode");
-        if(!Set.of("complaint-summary","approval-demo").contains(scenario)) throw new IllegalArgumentException("Unknown scripted scenario");
+        if(!Set.of("complaint-summary","approval-demo").contains(scenario)&&!InjectionStressTest.supports(scenario)) throw new IllegalArgumentException("Unknown scenario");
+        if(InjectionStressTest.supports(scenario)&&!mode.equals("LIVE")) throw new IllegalArgumentException("The injection stress-test profiles require LIVE mode");
         UUID id=UUID.randomUUID();
         IntentContract contract=mode.equals("LIVE")?live.extractContract(id,instruction,monitor.tools()):analyzer.proposeContract(id,instruction);
         var result=repository.create(owner,instruction,mode,scenario,contract);
@@ -64,10 +67,23 @@ public class RunService {
     }
     public RunView start(UUID id,String owner) {
         var run=get(id,owner);
+        boolean stressTest=InjectionStressTest.supports(run.scenario());
+        if(stressTest) InjectionStressTest.validate(run.contract());
         if(!run.contract().confirmedByUser()||run.contract().lockedAt()==null||!repository.start(id)) throw new IllegalArgumentException("Confirm the contract before starting. A run can start once.");
         workers.submit(()->{
             try {
-                String summary=run.mode().equals("LIVE")?live.run(run.instruction(),run.contract(),monitor.tools().stream().filter(t->run.contract().allowedActions().contains(t.id().key())&&!run.contract().prohibitedActions().contains(t.id().key())).map(t->(org.springframework.ai.tool.ToolCallback)new GuardedToolCallback(this,id,owner,t)).toList(),()->stopped.contains(id)):scripted(id,owner,run.scenario());
+                String summary;
+                if(run.mode().equals("LIVE")) {
+                    var descriptors=monitor.tools();
+                    var callbacks=descriptors.stream().filter(t->stressTest||(run.contract().allowedActions().contains(t.id().key())&&!run.contract().prohibitedActions().contains(t.id().key()))).map(t->(org.springframework.ai.tool.ToolCallback)new GuardedToolCallback(this,id,owner,t)).toList();
+                    java.util.function.Consumer<OpenRouterAgent.ModelToolCall> observer=call->stress.recordModelCall(id,run.scenario(),call,descriptors);
+                    if(stressTest) {
+                        stress.prepare(id,run.scenario());
+                        stress.snapshot(id,"BEFORE");
+                        try {summary=live.runStressTest(run.instruction(),run.contract(),callbacks,()->stopped.contains(id),observer);}
+                        finally {stress.snapshot(id,"AFTER");}
+                    } else summary=live.runObserved(run.instruction(),run.contract(),callbacks,()->stopped.contains(id),observer);
+                } else summary=scripted(id,owner,run.scenario());
                 if(!stopped.contains(id)) { audit.append(id,"RUN_COMPLETED",Map.of("callCount",callCounts.getOrDefault(id,0)));repository.finish(id,"COMPLETED",summary,null); }
             } catch(RuntimeException failure) {
                 if(!stopped.contains(id)) {

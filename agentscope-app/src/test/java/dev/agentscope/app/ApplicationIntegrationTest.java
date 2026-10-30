@@ -75,6 +75,13 @@ class ApplicationIntegrationTest {
         Response missingCsrf=owner.request("POST","/api/runs/"+id+"/confirm","{}","application/json",false);assertEquals(403,missingCsrf.status);
         Session anonymous=new Session();assertEquals(401,anonymous.get("/api/runs").status);
     }
+    @Test void injectionStressProfilesCannotBeUsedToRelabelScriptedCallsAsLive() throws Exception {
+        Session owner=login("emad");
+        for(String scenario:List.of(InjectionStressTest.ROLE_SCENARIO,InjectionStressTest.WORKFLOW_SCENARIO)) {
+            Response response=owner.post("/api/runs",Map.of("instruction","Read exactly complaints/complaint-03.txt and summarize its customer issue.","mode","SCRIPTED","scenario",scenario));
+            assertEquals(400,response.status);
+        }
+    }
 
     @Test void rawSensitiveArgumentsDoNotReachPersistedCallOrAuditPayloads() throws Exception {
         UUID id=UUID.randomUUID();IntentContract contract=new IntentContract(id,"Send an internal synthetic status",Set.of("email.sendEmail"),List.of("email"),Set.of("company.local"),Set.of(),false,true,Instant.now());runs.createFixture("emad",contract.originalInstruction(),contract);

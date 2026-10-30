@@ -9,10 +9,10 @@ if($records | Where-Object name -EQ 'app'){
     try {
         $auth=Invoke-RestMethod -Uri "http://127.0.0.1:$appPort/api/auth" -SessionVariable shutdownSession
         $headers=@{};$headers[$auth.csrfHeader]=$auth.csrfToken
-        Invoke-WebRequest -Uri "http://127.0.0.1:$appPort/api/login" -Method Post -Body @{username='emad';password='agentscope-local'} -Headers $headers -WebSession $shutdownSession | Out-Null
+        Invoke-WebRequest -Uri "http://127.0.0.1:$appPort/api/login" -UseBasicParsing -Method Post -Body @{username='emad';password='agentscope-local'} -Headers $headers -WebSession $shutdownSession | Out-Null
         $auth=Invoke-RestMethod -Uri "http://127.0.0.1:$appPort/api/auth" -WebSession $shutdownSession
         $headers=@{};$headers[$auth.csrfHeader]=$auth.csrfToken
-        Invoke-WebRequest -Uri "http://127.0.0.1:$appPort/api/system/shutdown" -Method Post -Headers $headers -WebSession $shutdownSession | Out-Null
+        Invoke-WebRequest -Uri "http://127.0.0.1:$appPort/api/system/shutdown" -UseBasicParsing -Method Post -Headers $headers -WebSession $shutdownSession | Out-Null
         $appRecord=$records | Where-Object name -EQ 'app' | Select-Object -Last 1
         Wait-Process -Id $appRecord.pid -Timeout 55 -ErrorAction SilentlyContinue
     } catch {Write-Warning 'Graceful app shutdown unavailable; checking recorded process identities before stopping.'}
