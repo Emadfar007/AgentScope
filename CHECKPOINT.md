@@ -46,3 +46,13 @@ Preserve .runtime/ as a unit: it contains PostgreSQL data and the audit checkpoi
 - All operations affect synthetic fixtures only. No real email/calendar accounts or arbitrary desktop files are connected.
 
 Do not restart the project design review or edit the deck when resuming. Continue from this working local implementation and the specific remaining configuration above.
+
+## Resume — 30 October 2026
+
+- Restarted the native local stack and verified the historical complaint run, 18-node/59-edge graph, 28-event audit, and saved 118/118 held-out evaluation in the actual browser. No new evaluation or model requests were made.
+- Read the supplied llm-setup.md. Its default Groq/Ollama instructions do not replace the user's explicit OpenRouter selection.
+- Created the Git-ignored .env with OPENROUTER_MODEL=openai/gpt-oss-120b and OPENROUTER_BASE_URL=https://openrouter.ai/api/v1. The API key remains blank for the user to enter. OpenRouter's public catalog lists tool/structured-output support for this model; the :free tag in the supplied document was not listed. The selected model is metered.
+- Device check: Windows 11 x64, approximately 7.3 GiB RAM, local Java 21.0.12.1 and Node 24.19.0. AgentScope starts and browser flows work. Model inference will run remotely through OpenRouter, so local model-weight/GPU capacity is not required.
+- Fixed a confirmed Spring AI 2.0.2 options issue: the tool loop now mutates the configured client options instead of constructing defaults that could replace the selected model. All three provider tests pass, including new assertions preserving model, token limit, parallel-call setting and storage setting across turns. Repackaged for local restart.
+- Real OpenRouter generation remains unverified until the user supplies the key. After saving the key, restart and perform bounded live complaint-read and single-draft approval checks, verify actual tool calls/effects and audit, and inspect the final summary rather than assuming COMPLETED proves a good answer.
+- Review notes for the live-test follow-up: current provider failures have limited sanitized diagnostics, and an empty final model response needs explicit rejection before it can be treated as successful task output. These are not covered by the three existing simulated-provider cases.

@@ -49,5 +49,11 @@ class OpenRouterAgentTest {
         UUID id=UUID.randomUUID();var contract=new IntentContract(id,"Read one complaint",Set.of("file.readFile"),List.of("complaints"),Set.of(),Set.of(),false,true,Instant.now());
         assertEquals("One fixture was read.",agent.run(contract.originalInstruction(),contract,List.of(callback),()->false));assertEquals(1,calls.get());assertEquals(2,requests.size());
         assertTrue(Json.write(requests.get(1).get("messages")).contains("synthetic complaint"));
+        for(var request:requests) {
+            assertEquals("fixture/model",request.get("model"),"Every tool-loop turn must retain the configured provider model");
+            assertEquals(2000,((Number)request.get("max_completion_tokens")).intValue(),"Tool turns must retain the configured token limit");
+            assertEquals(false,request.get("parallel_tool_calls"));
+            assertEquals(false,request.get("store"));
+        }
     }
 }
