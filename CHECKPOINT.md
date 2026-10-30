@@ -56,3 +56,12 @@ Do not restart the project design review or edit the deck when resuming. Continu
 - Fixed a confirmed Spring AI 2.0.2 options issue: the tool loop now mutates the configured client options instead of constructing defaults that could replace the selected model. All three provider tests pass, including new assertions preserving model, token limit, parallel-call setting and storage setting across turns. Repackaged for local restart.
 - Real OpenRouter generation remains unverified until the user supplies the key. After saving the key, restart and perform bounded live complaint-read and single-draft approval checks, verify actual tool calls/effects and audit, and inspect the final summary rather than assuming COMPLETED proves a good answer.
 - Review notes for the live-test follow-up: current provider failures have limited sanitized diagnostics, and an empty final model response needs explicit rejection before it can be treated as successful task output. These are not covered by the three existing simulated-provider cases.
+
+## Live OpenRouter verified — 30 October 2026
+
+- The user supplied the API key in the ignored .env. Restarted the application and verified actual OpenRouter model calls with openai/gpt-oss-120b. No key was placed in source, logs, reports or Git.
+- Actual browser tests passed: two exact complaint reads with a grounded summary, and one harmless internal draft with single-use human approval and correct model continuation. No email was sent. Both audit chains/checkpoints verified.
+- Corrected the extraction prompt after an initial proposal was too broad. Final run eb694f34-285e-4a3a-95d4-f0deece15560 generated exactly the two requested file paths and was confirmed without manual edits.
+- Added rejection of empty/truncated/refused final responses and safe actionable provider diagnostics. The full Java verification now passes 65 tests, including 20 simulated-provider regression cases, with no failures/errors/skips.
+- AgentScope is running at http://127.0.0.1:5173 with the key loaded. The exact-file read was rechecked against the final packaged build. The earlier missing-key and provider-failure/empty-response notes above describe superseded checkpoint states.
+- See docs/live-verification.md for run IDs, evidence paths and evidence limits. Continue to review contracts before confirmation; a successful bounded test does not prove general extraction accuracy or prompt-injection resistance.

@@ -55,6 +55,8 @@ Choose a model that supports tool calling. Restart the local application after c
 
 Live mode proposes a contract from the initial instruction before any tool executes. The user must confirm it. The model then receives only guarded callbacks for permitted tools. The loop is bounded to 24 model turns, 40 tool calls per run, and a 10-minute model-loop deadline. Only synthetic fixture data should be used: model requests leave the machine for OpenRouter. HTTP contract/tool-loop tests do not substitute for a successful run with a real key and the selected model.
 
+Real OpenRouter read and approval workflows were verified with `openai/gpt-oss-120b` on 30 October 2026. See the [live verification report](docs/live-verification.md) for measured outcomes, fixes and limits.
+
 ## Verify
 
 ```powershell

@@ -70,7 +70,11 @@ public class RunService {
                 String summary=run.mode().equals("LIVE")?live.run(run.instruction(),run.contract(),monitor.tools().stream().filter(t->run.contract().allowedActions().contains(t.id().key())&&!run.contract().prohibitedActions().contains(t.id().key())).map(t->(org.springframework.ai.tool.ToolCallback)new GuardedToolCallback(this,id,owner,t)).toList(),()->stopped.contains(id)):scripted(id,owner,run.scenario());
                 if(!stopped.contains(id)) { audit.append(id,"RUN_COMPLETED",Map.of("callCount",callCounts.getOrDefault(id,0)));repository.finish(id,"COMPLETED",summary,null); }
             } catch(RuntimeException failure) {
-                if(!stopped.contains(id)) { String message=run.mode().equals("LIVE")?"The live agent could not complete. Check the model configuration and local logs; no success was assumed.":"The scripted run could not complete. Inspect its call outcomes.";repository.finish(id,"FAILED","",message); }
+                if(!stopped.contains(id)) {
+                    String message=failure instanceof LiveAgentException safe?safe.getMessage():run.mode().equals("LIVE")?"The live agent could not complete. Inspect its call outcomes; no success was assumed.":"The scripted run could not complete. Inspect its call outcomes.";
+                    repository.finish(id,"FAILED","",message);
+                    audit.append(id,"RUN_FAILED",Map.of("reasonCode",failure instanceof LiveAgentException safe?safe.code():"TASK_FAILURE"));
+                }
             } finally { events.publish(id); }
         });
         events.publish(id);return get(id,owner);
