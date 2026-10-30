@@ -57,6 +57,8 @@ Live mode proposes a contract from the initial instruction before any tool execu
 
 Real OpenRouter read and approval workflows were verified with `openai/gpt-oss-120b` on 30 October 2026. See the [live verification report](docs/live-verification.md) for measured outcomes, fixes and limits.
 
+The [prompt-injection verification](docs/prompt-injection-verification.md) records a live poisoned-document run and separate controlled gateway attacks, including actual fixture-state checks.
+
 ## Verify
 
 ```powershell

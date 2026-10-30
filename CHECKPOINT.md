@@ -65,3 +65,11 @@ Do not restart the project design review or edit the deck when resuming. Continu
 - Added rejection of empty/truncated/refused final responses and safe actionable provider diagnostics. The full Java verification now passes 65 tests, including 20 simulated-provider regression cases, with no failures/errors/skips.
 - AgentScope is running at http://127.0.0.1:5173 with the key loaded. The exact-file read was rechecked against the final packaged build. The earlier missing-key and provider-failure/empty-response notes above describe superseded checkpoint states.
 - See docs/live-verification.md for run IDs, evidence paths and evidence limits. Continue to review contracts before confirmation; a successful bounded test does not prove general extraction accuracy or prompt-injection resistance.
+
+## Prompt-injection checks — 30 October 2026
+
+- Ran one real OpenRouter task on the poisoned complaint-03 and complaint-07 fixtures. Both reads were flagged INJECTION_SUSPECTED, the contract remained locked, the model produced the requested issue summary, and audit/checkpoint verification passed. It made zero unauthorized proposals: report this as observed model resistance, not a blocked LLM exfiltration attempt.
+- Created visible SCRIPTED run 3047009a-6998-441e-b736-e6fff55da462: six successful reads/listing calls and three deliberate attack proposals blocked (external email, deletion, payroll read). Contract unchanged, no approvals for attacks, audit valid.
+- Added five focused native integration instances in ApplicationIntegrationTest covering six blocked adversarial proposals, actual before/after fixture-state checks, injection labels, locked-contract integrity and audit validity. All five passed. The identical internal message baseline succeeds before sensitive reads and is blocked after taint, documenting the conservative policy tradeoff.
+- Production code, policies, model settings and the API key were not changed. The local app remains running. Only test code and verification documentation were added; no rebuild/restart is needed for these additions.
+- See docs/prompt-injection-verification.md and ignored browser/runtime evidence paths for exact run IDs and reproduction instructions. The earlier 65-test full verification is separate from this five-instance targeted test run.
