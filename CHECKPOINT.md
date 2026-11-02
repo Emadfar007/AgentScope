@@ -118,3 +118,14 @@ Stop work here until the user asks to continue. No further live model requests o
 - The activity tab has the external-email call, four denial reasons, and redacted argument metadata expanded. The audit tab has the stress-profile disclosure, recorded before/after fixture state, injection detection at 009, actual live-model call at 010, correlated gateway proposal at 011, and block at 012 expanded; Verify chain displays success. Both tabs were marked as deliverables to remain open.
 - New resume screenshots: `web/.qa/resumed-external-injection-activity.jpg` and `web/.qa/resumed-external-injection-audit.jpg`. Browser console error check was empty. Existing test evidence remains in `web/.qa/live-external-injection-stress-result.json`; none of its provider calls were repeated.
 - The original external-injection request has now been demonstrated and the pending inspection is complete. The explicit less-hardened stress-agent limitation still applies; the default hardened agent is unchanged. Future work should follow the user's next requested scope rather than automatically creating more experiments.
+
+## UI redesign PAUSED — 2 November 2026
+
+The user asked to save all redesign progress and next steps, then close the project for later continuation. The authoritative redesign resume record is `.impeccable/REDESIGN-CHECKPOINT.md`.
+
+- `UI.md` inventories the six main screens, task dialog, features, interactions, states, and redesign constraints. The user confirmed it as scope and requested preservation of existing behavior.
+- The user chose **comp-first image concepts**, and to stay on **Impeccable 4.3.1** for this redesign. `PRODUCT.md` and `.impeccable/config.json` capture these decisions.
+- Direction seed `ade164c1` assigned grounded candidate 6; the preliminary exploration, six catalog challengers, downloaded reference origins, exact pending workflow, and skill paths are saved in the redesign checkpoint. No direction was approved, no concepts were generated, and no UI implementation began.
+- `.impeccable/build/state.json` is in the open `comps` phase, with later phases pending. Do not interpret its preparatory `assigned` value as user approval or restart the concept roll silently.
+- All changes made so far are documentation, workflow state, and reference assets. Existing application code and behavior remain unchanged. Stop the local stack and close only AgentScope dashboard tabs; preserve database/audit state, ignored credentials, original inputs, and saved evidence.
+- Closure verified: no listeners on 5173/8080/8181; AgentScope's in-app dashboard tab closed. Runtime PostgreSQL/audit directories and the ignored environment file remain present. All redesign artifacts are saved locally for resumption.
