@@ -1,6 +1,19 @@
 # AgentScope redesign checkpoint — 2 November 2026
 
-Status: **PAUSED at the user's request.** No image generation or application UI edits have begun. Resume only when the user asks.
+Status: **RESUMED on 6 November 2026; awaiting visual-direction selection.** Four direction images are saved and the comparison board is open. No application UI edits have begun. The historical pause record below remains as context; use the current resume record first.
+
+## Current resume record — 6 November 2026
+
+- User explicitly continued and requested image concepts using Impeccable. Kept v4.3.1, UI.md scope, comp-first, seed `ade164c1`, and candidate 6; no re-roll.
+- Completed direction-round reasoning and served `.impeccable/mocks/decision/round-1.json`. Board URL `http://127.0.0.1:54734/`, question key `86f2c10a`. These runtime coordinates may expire after shutdown; restart from the saved payload if needed.
+- Created four native imagegen comps at 1536 × 1024: `dispatch.png` (assigned), `ledger.png` (Impeccable's Pick), `wayfinding.png` (competitive challenger), `standard.png` (standing category-standard exit). All are under `.impeccable/mocks/decision/`, each with exact `.prompt.txt`, embedded prompt, and `.json` sidecar marked `approved: false`.
+- Five other dealt challengers were declined with product-specific cases and visible named raises to the assigned direction. They remain adoptable on the board. No challenger or assigned direction has user approval.
+- Board observed with loaded images; `.impeccable/mocks/decision/board-preview.jpg` records the initial comparison view. Native generation outputs inspected as concepts. No model API call through AgentScope, no app service restart, no change to backend, frontend, policy, `.env`, or runtime data.
+- Recommendation: evidence ledger for readable source/proposal/decision/outcome correlation. The user owns the choice. These images are UI concepts of saved synthetic evidence, not live dashboard screenshots. Generated typography, timestamps and simplified fixture labels are illustrative; implementation must reconcile them with the existing schema and actual records. No invented affordance or stronger lineage causality may ship.
+- Next: collect the board answer with `impeccable.cmd serve-question --wait --key 86f2c10a`. A shell wait was started with session 4656; poll its result before starting another wait if still available. Respect re-roll/steer and build-path responses. Preserve the user's selection durably.
+- After a direction is selected, follow new-work/visualize: use its direction comp as composition option one, generate two structural variations in the same selected world, show all three for composition approval, and only then begin application UI changes. No comp-phase approval/advance or DESIGN.md created yet.
+
+## Original pause record — 2 November 2026
 
 ## Confirmed decisions
 

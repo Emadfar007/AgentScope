@@ -129,3 +129,8 @@ The user asked to save all redesign progress and next steps, then close the proj
 - `.impeccable/build/state.json` is in the open `comps` phase, with later phases pending. Do not interpret its preparatory `assigned` value as user approval or restart the concept roll silently.
 - All changes made so far are documentation, workflow state, and reference assets. Existing application code and behavior remain unchanged. Stop the local stack and close only AgentScope dashboard tabs; preserve database/audit state, ignored credentials, original inputs, and saved evidence.
 - Closure verified: no listeners on 5173/8080/8181; AgentScope's in-app dashboard tab closed. Runtime PostgreSQL/audit directories and the ignored environment file remain present. All redesign artifacts are saved locally for resumption.
+
+## UI concept round ready — 6 November 2026
+
+Resumed the Impeccable redesign at the user's request. Four image concepts and exact prompts are saved in `.impeccable/mocks/decision/`; current comparison board: http://127.0.0.1:54734/ (key `86f2c10a`). Waiting for user direction selection; no UI implementation or live-agent calls. See `.impeccable/REDESIGN-CHECKPOINT.md` for precise continuation. Images are concept mockups of saved synthetic evidence, not live dashboard captures. Direction and later composition approval remain outstanding.
+

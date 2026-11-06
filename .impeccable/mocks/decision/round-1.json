@@ -1,0 +1,217 @@
+{
+  "title": "AgentScope · Choose the visual world",
+  "question": "Compare the same synthetic injection-test record across directions. Select a world to develop; these are concepts, not a live dashboard.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Dispatch workspace",
+      "kicker": "THE ROLL",
+      "lineage": "Railway dispatch route panels",
+      "thesis": "Follow each tool operation from source to permitted or blocked destination.",
+      "palette": [
+        "#142a2b",
+        "#f2f4ed",
+        "#176d63",
+        "#bd3c32"
+      ],
+      "materials": [
+        "crisp flat control surfaces",
+        "orthogonal route notation"
+      ],
+      "viewport": "A readable run workspace with a wide evidence stream, locked contract and a source-to-destination route.",
+      "risk": "Route diagrams can overpower the evidence if treated as decoration.",
+      "raised": [
+        {
+          "from": "Ikeda Datamatics",
+          "raise": "Chronology has precise sequence indexing without visual noise."
+        },
+        {
+          "from": "Cassette J-card",
+          "raise": "Dense details use compact, consistent labelled rows."
+        },
+        {
+          "from": "Orienteering",
+          "raise": "Observed links and blocked branches have an explicit legend."
+        },
+        {
+          "from": "Japanese high-density web",
+          "raise": "Essential evidence remains visible before progressive detail."
+        },
+        {
+          "from": "Crouwel grid specimen",
+          "raise": "Every region shares one disciplined alignment system."
+        }
+      ],
+      "comp": ".impeccable/mocks/decision/dispatch.png"
+    },
+    {
+      "id": "model-pick",
+      "label": "Evidence ledger",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Engineering change-control records",
+      "thesis": "A continuous record connects the proposal, policy reason and actual outcome.",
+      "palette": [
+        "#f7f5ef",
+        "#202b32",
+        "#175c80",
+        "#b5362a"
+      ],
+      "materials": [
+        "fine document rules",
+        "clear sans with monospaced identifiers"
+      ],
+      "viewport": "A broad chronological ledger beside a quiet locked-contract margin.",
+      "risk": "Familiar review software; its distinction depends on typography and evidence quality.",
+      "comp": ".impeccable/mocks/decision/ledger.png"
+    },
+    {
+      "id": "wayfinding",
+      "label": "High-visibility wayfinding",
+      "verdict": "competitive",
+      "lineage": "Terminal wayfinding systems",
+      "thesis": "Strong directional hierarchy makes the next review destination unmistakable.",
+      "palette": [
+        "#f4ce39",
+        "#191b1c",
+        "#faf9f2",
+        "#b52d28"
+      ],
+      "materials": [
+        "flat yellow signage bands",
+        "bold directional hierarchy"
+      ],
+      "viewport": "A compact navigation rail, clear run heading and a visibly blocked email operation.",
+      "case": "Holds product clarity through strong wayfinding; less familiar for long-form security review.",
+      "risk": "Yellow must guide navigation without competing with warning states.",
+      "comp": ".impeccable/mocks/decision/wayfinding.png",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding.webp"
+    },
+    {
+      "id": "ikeda-datamatics",
+      "label": "Ikeda Datamatics",
+      "verdict": "declined",
+      "lineage": "Ikeda Datamatics",
+      "thesis": "A complete graphic system tested against AgentScope's review task.",
+      "palette": [
+        "#ffffff",
+        "#111111"
+      ],
+      "materials": [
+        "barcode-like grid"
+      ],
+      "viewport": "The same tool-call, locked-contract and audit evidence.",
+      "case": "Dense numeric lattices obscure policy explanations and imply analysis controls the product lacks.",
+      "kept": "Precise sequence indexing.",
+      "risk": "Loses audience identification and product clarity against the dispatch workspace.",
+      "hero": "https://impeccable.style/worlds/cards/ikeda-datamatics-hero.webp"
+    },
+    {
+      "id": "vernacular-ephemera-cassette-j-card",
+      "label": "Cassette J-card",
+      "verdict": "declined",
+      "lineage": "Cassette J-card",
+      "thesis": "A complete graphic system tested against AgentScope's review task.",
+      "palette": [
+        "#f5f0e4",
+        "#244d8d"
+      ],
+      "materials": [
+        "folded tracklist"
+      ],
+      "viewport": "The same tool-call, locked-contract and audit evidence.",
+      "case": "Track-side rituals poorly match exact-operation authorization and audit correlation.",
+      "kept": "Compact labelled detail rows.",
+      "risk": "Loses audience identification and product clarity against the dispatch workspace.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-cassette-j-card-hero.webp"
+    },
+    {
+      "id": "notation-diagram-systems-orienteering-map",
+      "label": "Orienteering map",
+      "verdict": "declined",
+      "lineage": "Orienteering map",
+      "thesis": "A complete graphic system tested against AgentScope's review task.",
+      "palette": [
+        "#f6f3e7",
+        "#832579",
+        "#282e28"
+      ],
+      "materials": [
+        "coded cartographic legend"
+      ],
+      "viewport": "The same tool-call, locked-contract and audit evidence.",
+      "case": "Terrain notation makes an evidence graph look like spatial certainty.",
+      "kept": "Explicit observed/inferred/blocked legend.",
+      "risk": "Loses audience identification and product clarity against the dispatch workspace.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-orienteering-map-hero.webp"
+    },
+    {
+      "id": "japanese-high-density-web",
+      "label": "Japanese high-density web",
+      "verdict": "declined",
+      "lineage": "Japanese high-density web",
+      "thesis": "A complete graphic system tested against AgentScope's review task.",
+      "palette": [
+        "#ffffff",
+        "#171717",
+        "#bd302b"
+      ],
+      "materials": [
+        "dense utility grid"
+      ],
+      "viewport": "The same tool-call, locked-contract and audit evidence.",
+      "case": "Competing boxed modules hinder a single-run decision and sensitive evidence reading.",
+      "kept": "Useful evidence above the fold.",
+      "risk": "Loses audience identification and product clarity against the dispatch workspace.",
+      "hero": "https://impeccable.style/worlds/cards/japanese-high-density-web-hero.webp"
+    },
+    {
+      "id": "crouwel-grid-specimen",
+      "label": "Crouwel grid specimen",
+      "verdict": "declined",
+      "lineage": "Crouwel grid specimen",
+      "thesis": "A complete graphic system tested against AgentScope's review task.",
+      "palette": [
+        "#f4f1df",
+        "#252525",
+        "#b83f2b"
+      ],
+      "materials": [
+        "modular typographic grid"
+      ],
+      "viewport": "The same tool-call, locked-contract and audit evidence.",
+      "case": "Display lettering and rigid specimen layout weaken routine form and review fluency.",
+      "kept": "Shared alignment discipline.",
+      "risk": "Loses audience identification and product clarity against the dispatch workspace.",
+      "hero": "https://impeccable.style/worlds/cards/crouwel-grid-specimen-hero.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A conventional security dashboard executed with careful hierarchy.",
+    "palette": [
+      "#ffffff",
+      "#172032",
+      "#245cba"
+    ],
+    "materials": [
+      "neutral panels",
+      "restrained blue controls"
+    ],
+    "viewport": "Sidebar navigation, run header, activity table and contract panel.",
+    "risk": "Visually similar to common admin products.",
+    "comp": ".impeccable/mocks/decision/standard.png"
+  },
+  "steer": true
+}
