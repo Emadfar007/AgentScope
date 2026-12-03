@@ -1,0 +1,420 @@
+P0002 [Normal]  :: DEADLINEZERO INTELLIGENT SOFTWARE PROJECT RECOVERY PLATFORM
+P0004 [Normal]  :: A CAPSTONE PROJECT REPORT
+P0006 [Normal]  :: A Capstone Project Report submitted in partial fulfilment of the requirements
+P0007 [Normal]  :: for the Course of
+P0008 [Normal]  :: CSA1020 SOFTWARE ENGINEERING
+P0009 [Normal]  :: to the award of the degree of
+P0010 [Normal]  :: BACHELOR OF ENGINEERING
+P0011 [Normal]  :: IN
+P0012 [Normal]  :: COMPUTER SCIENCE AND ENGINEERING
+P0014 [Normal]  :: Submitted by
+P0015 [Normal]  :: Emad Mohammed Abdullah Farooqui (192511019)
+P0016 [Normal]  :: Praveen S (192421252)
+P0018 [Normal]  :: Under the Supervision of
+P0019 [Normal]  :: Dr. Gnanavel V K
+P0021 [Normal]  :: SIMATS ENGINEERING
+P0022 [Normal]  :: Saveetha Institute of Medical and Technical Sciences
+P0023 [Normal]  :: Chennai-602105
+P0025 [Normal]  :: SEPTEMBER 2026
+P0027 [Normal]  :: SIMATS ENGINEERING
+P0028 [Normal]  :: Saveetha Institute of Medical and Technical Sciences
+P0029 [Normal]  :: Chennai-602105
+P0030 [Normal]  :: BONAFIDE CERTIFICATE
+P0031 [Normal]  :: This is to certify that the Capstone Project entitled “DeadlineZero Intelligent Software Project Recovery Platform” has been carried out by Emad Mohammed Abdullah Farooqui (192511019) and Praveen S (192421252) under the supervision of Dr. Gnanavel V K and is submitted in partial fulfilment of the requirements for the current semester of the B.E. Computer Science and Engineering programme at Saveetha Institute of Medical and Technical Sciences, Chennai.
+P0033 [Heading 1] pageBreakBefore :: SIMATS ENGINEERING
+P0034 [Normal]  :: Saveetha Institute of Medical and Technical Sciences
+P0035 [Normal]  :: Chennai-602105
+P0036 [Normal]  :: DECLARATION
+P0037 [Normal]  :: We, Emad Mohammed Abdullah Farooqui and Praveen S of the Department of Computer Science and Engineering, SIMATS Engineering, Saveetha Institute of Medical and Technical Sciences, Chennai, hereby declare that the Capstone Project Work entitled “DeadlineZero Intelligent Software Project Recovery Platform” is the result of our own bonafide efforts. To the best of our knowledge, the work presented herein is original, accurate, and has been carried out in accordance with the principles of engineering ethics and academic integrity. All sources, references, data, and other materials used in the project have been appropriately acknowledged. We further declare that the data, results, analysis, and findings presented in this report have not been fabricated, falsified, or manipulated. External tools, software, datasets, computational resources, and AI-assisted tools used during the project are disclosed in the report. We confirm that all applicable ethical, academic, institutional, and professional requirements were followed throughout the planning, execution, analysis, and documentation.
+P0038 [Normal]  :: Place: Chennai
+P0039 [Normal]  :: Date:
+P0040 [Normal]  :: Emad Mohammed Abdullah Farooqui (192511019)        
+P0041 [Normal]  :: Praveen S (192421252)
+P0042 [Normal]  :: Signature of the Students with Names
+P0043 [Heading 1] pageBreakBefore :: SIMATS ENGINEERING
+P0044 [Normal]  :: Saveetha Institute of Medical and Technical Sciences
+P0045 [Normal]  :: Chennai-602105
+P0046 [Normal]  :: Individual Contribution Statement
+P0047 [Normal]  :: (Mandatory for all team projects)
+P0049 [Heading 1] pageBreakBefore :: ABSTRACT
+P0050 [Normal]  :: Software projects frequently miss planned dates because remaining effort, dependencies, owner capacity, progress and protected obligations are recorded separately. DeadlineZero addresses this engineering problem through a local-first software project planning and recovery platform for students, team leaders and small development teams. The system stores tasks, dependencies, owners, required skills, weekday availability, work records, issues and mandatory outcomes in a single validated model. A Python and NetworkX scheduling engine checks the dependency graph, adds shared-owner resource constraints, calculates critical path and slack, and converts remaining effort into working-day finish dates. A React and TypeScript interface communicates with a local Node.js service, while SQLite preserves canonical project data, evidence, history and recoverable backups. The platform imports project and file evidence, reports supported static findings with file and line references, creates daily workload plans, replans after missed work and compares recovery scenarios before any change is applied. Scope reduction is blocked when work protects security, required testing, compliance or core outcomes. Optional AI can explain saved evidence through local Ollama or a permission-bound free Nemotron route, but it does not control schedules or silently modify tasks. Verification covered 615 source checks, a 20-step full-capability sample, 11 lifecycle groups, 10 recovery checks and collaboration behaviour. The implemented workflow produced dependency- and owner-aware schedules, updated remaining work without replay, preserved protected obligations and kept recovery decisions reviewable. The principal conclusion is that transparent deterministic scheduling, explicit assumptions and local evidence provide a stronger basis for recovery decisions than an unexplained date or an unbounded AI recommendation. The result remains a planning estimate rather than a guarantee of completion.
+P0051 [Normal]  :: Keywords: Software Project Recovery, Critical Path, NetworkX, Deadline Forecasting, Capacity Planning, Risk Analysis.
+P0052 [Heading 1] pageBreakBefore :: TABLE OF CONTENTS
+P0054 [Heading 1] pageBreakBefore :: LIST OF FIGURES
+P0056 [Heading 1] pageBreakBefore :: LIST OF TABLES
+P0058 [Heading 1] pageBreakBefore :: LIST OF ABBREVIATIONS / SYMBOLS
+P0060 [Normal] pageBreakBefore :: CHAPTER 1
+P0061 [Normal]  :: INTRODUCTION AND ENGINEERING PROBLEM
+P0062 [Heading 2]  :: 1.1 Background
+P0063 [Normal]  :: Software projects often miss deadlines because task estimates, dependencies, owner availability, daily progress and changing scope are recorded separately. Conventional task boards can show status without explaining when the complete project can finish, which task controls that date or whether a proposed recovery action actually shortens the schedule. Missing work logs, blocked tasks, shared ownership and uncertain skill requirements make a forecast less reliable and can lead teams to cut the wrong work.
+P0064 [Normal]  :: DeadlineZero combines these records in one validated project model. It calculates a resource-aware weekday schedule, identifies critical work, explains evidence-linked risk signals and produces daily assignments from recorded availability. When work is missed, the remaining plan and completion date are recalculated. Scope reductions, reassignments and staffing options are simulated against the same dependency graph before application. AI may explain the evidence, but it cannot invent changed effort, silently remove protected work or alter project records without review.
+P0065 [Heading 2]  :: 1.2 Need for the Project
+P0066 [Normal]  :: • Team leaders need a finish date derived from remaining effort, dependencies and real weekday capacity.
+P0067 [Normal]  :: • Team members need daily assignments that respect prerequisite work, skills and availability.
+P0068 [Normal]  :: • Students and small teams need a local, low-cost alternative that does not depend on paid project-management or AI services.
+P0069 [Normal]  :: • Recovery decisions must protect security, required testing, compliance and core functionality.
+P0070 [Normal]  :: • Each risk and recommendation must remain traceable to saved task or file evidence.
+P0071 [Heading 2]  :: 1.3 Problem Statement
+P0072 [Normal]  :: The engineering problem is to design a software platform that can forecast a project finish date and evaluate recovery actions while combining interacting task dependencies, shared-person capacity, remaining effort, skills, progress, protected scope and incomplete evidence. The design must balance schedule accuracy, local privacy, explainability, usability, safe file handling, low operating cost and optional collaboration without presenting an estimate as a guarantee.
+P0073 [Heading 2]  :: 1.4 Project Aim
+P0074 [Normal]  :: To design, implement and verify a local-first software project recovery platform that produces explainable dependency- and resource-aware schedules and reviewable recovery recommendations from saved project evidence.
+P0075 [Heading 2]  :: 1.5 Project Objectives
+P0076 [Normal]  :: 1. To build a local project workspace that imports reviewed tasks from files, folders, ZIP archives, task tables and GitHub evidence.
+P0077 [Normal]  :: 2. To model remaining effort, status, dependencies, owners, required skills and weekday availability in one validated plan.
+P0078 [Normal]  :: 3. To calculate critical path, task slack, completion date and deadline delay with a Python and NetworkX scheduling engine.
+P0079 [Normal]  :: 4. To create daily workloads and automatically reschedule remaining work when progress is late or a working day is missed.
+P0080 [Normal]  :: 5. To compare recovery options while protecting required security, testing, compliance and core deliverables from unsafe cuts.
+P0081 [Normal]  :: 6. To verify the workflow through source, lifecycle, recovery and collaboration tests.
+P0082 [Heading 2]  :: 1.6 Scope
+P0083 [Normal]  :: Included Scope
+P0084 [Normal]  :: • Project, task, dependency, requirement, issue and team-member management.
+P0085 [Normal]  :: • NetworkX scheduling, critical path, slack, working-day forecasts and deadline comparison.
+P0086 [Normal]  :: • File, folder, ZIP, table and GitHub evidence analysis with reviewable static findings.
+P0087 [Normal]  :: • Daily workload, progress records, automatic replanning, recovery simulations and protected-scope checks.
+P0088 [Normal]  :: • Skill and availability assignment previews, bounded staffing recommendations, reports, history and local backups.
+P0089 [Normal]  :: • A responsive interface with local AI, guarded free Nemotron and optional collaboration.
+P0090 [Normal]  :: Excluded Scope
+P0091 [Normal]  :: • Guaranteed finish dates or calibrated probability-of-failure predictions.
+P0092 [Normal]  :: • Execution of uploaded code, universal runtime-error detection or a claim that static inspection proves correctness.
+P0093 [Normal]  :: • Employee surveillance, productivity scoring, automatic blame or unreviewed task mutation.
+P0094 [Normal]  :: • Globally optimal staffing or automatic removal of protected work.
+P0095 [Normal]  :: Assumptions and boundary conditions include valid effort estimates, current task status, recorded weekday availability and reviewed dependency links. Weekends are excluded unless the saved calendar states otherwise. A blank past day is treated as missing evidence rather than proof that no work occurred.
+P0096 [Heading 2]  :: 1.7 Expected Engineering Outcome
+P0097 [Normal]  :: The outcome is a working local prototype that stores evidence, calculates validated schedules, shows critical work, creates daily plans and compares recovery scenarios. It remains usable without AI and keeps optional collaboration separate from the local schedule.
+P0098 [Normal] pageBreakBefore :: CHAPTER 2
+P0099 [Normal]  :: LITERATURE REVIEW AND EXISTING SOLUTIONS
+P0100 [Heading 2]  :: 2.1 Review Method
+P0101 [Normal]  :: The review examined official documentation and standards relevant to graph scheduling, transactional local storage, input validation, file uploads, software quality, accessibility, web interfaces, OAuth and optional AI access. Existing project-management products were compared at the capability level: task boards, documentation spaces and scheduling tools were assessed against DeadlineZero's requirement for local evidence, deterministic forecasting and reviewable recovery.
+P0102 [Heading 2]  :: 2.2 Review of Existing Work
+P0103 [Normal]  :: Critical Path Method represents project activities and prerequisite relationships so that the longest dependency path can be identified. Directed acyclic graph algorithms provide topological ordering and longest-path operations, but a dependency-only schedule is insufficient when one person owns several tasks. Resource links or capacity rules are therefore needed to serialize shared ownership and convert hours into working days.
+P0104 [Normal]  :: Jira and Trello provide strong task tracking and board-based coordination, while Confluence provides collaborative documentation. Their primary interfaces do not, by themselves, combine local static file evidence, protected-scope recovery checks, a transparent NetworkX scheduling engine and an offline canonical project copy. General AI planning assistants can explain text but may produce recommendations that are not tied to saved task identifiers or validated schedule calculations.
+P0105 [Normal]  :: SQLite supplies transactional local storage and atomic commit, which supports recoverable project history without a mandatory server. OWASP guidance supports bounded file sizes, controlled paths, allowed formats and treating uploaded content as data. ISO/IEC/IEEE 29148 supports requirements traceability, ISO/IEC 25010 supports software quality evaluation and WCAG 2.2 supports accessible interface design.
+P0106 [Heading 2]  :: 2.3 Comparative Analysis
+P0108 [Heading 2]  :: 2.4 Research / Engineering Gap
+P0109 [Normal]  :: Existing products commonly separate task tracking, documentation, file evidence, resource capacity and recovery simulation. The unresolved gap is a local-first workflow in which each forecast and recovery option is recalculated from one validated project graph, protects mandatory outcomes and remains reviewable even when AI or cloud services are unavailable.
+P0110 [Heading 2]  :: 2.5 Proposed Contribution
+P0111 [Normal]  :: DeadlineZero contributes an integrated local model for tasks, dependencies, capacity, progress, findings and protected requirements; a Python and NetworkX authority for saved schedules; evidence-linked daily planning and recovery simulation; bounded static file inspection; and an optional AI explanation layer that cannot control estimates or apply changes. The design differs from a conventional board by making the schedule and its assumptions inspectable and by retaining a recoverable local canonical copy.
+P0112 [Normal] pageBreakBefore :: CHAPTER 3
+P0113 [Normal]  :: ENGINEERING DESIGN & TRADE-OFFS, SUSTAINABILITY, ETHICS, SAFETY, RISK & SECURITY
+P0114 [Heading 2]  :: 3.1 Requirements
+P0115 [Normal]  :: Stakeholder / User Requirements
+P0116 [Normal]  :: Table 3.1 Stakeholder requirements
+P0118 [Normal]  :: Functional & Non-Functional Requirements
+P0119 [Normal]  :: Table 3.2 Functional and non-functional requirements
+P0121 [Heading 2]  :: 3.2 Constraints & Applicable Standards
+P0122 [Normal]  :: The design is constrained by incomplete planning data, shared-person capacity, a local-first privacy boundary, safe handling of untrusted uploads, zero-additional-cost operation for the core edition and the absence of a validated historical dataset for probabilistic forecasting.
+P0123 [Normal]  :: Table 3.3 Applicable standards
+P0125 [Heading 2]  :: 3.3 Design Specifications
+P0126 [Normal]  :: Table 3.4 Design specifications
+P0128 [Heading 2]  :: 3.4 Alternative Solutions & Evaluation
+P0129 [Normal]  :: Alternative 1: A conventional task board with manually estimated dates. This is simple to adopt but does not calculate a dependency- and capacity-aware finish date from one validated model.
+P0130 [Normal]  :: Alternative 2: A cloud-only AI planning assistant. This provides natural-language suggestions but creates provider, privacy, grounding and repeatability risks.
+P0131 [Normal]  :: Alternative 3: The selected local deterministic planner with optional bounded AI. The schedule remains transparent and available offline, while AI is limited to explanation.
+P0132 [Normal]  :: Table 3.5 Alternative solution evaluation
+P0134 [Heading 2]  :: 3.5 Selected Design & Detailed Design
+P0135 [Normal]  :: Alternative 3 was selected because it achieved the highest weighted score and directly satisfies the local privacy, explainability, protected-scope and zero-mandatory-cost requirements. The browser interface provides responsive review and planning, the Node.js service validates and stores project data, SQLite maintains the canonical local record, and the Python and NetworkX engine calculates the saved schedule.
+P0137 [Normal]  :: Fig. 3.1 DeadlineZero system architecture
+P0138 [Normal]  :: Key engineering calculations convert remaining effort into working days using each assigned member's recorded weekday capacity. Topological order enforces prerequisites, shared-owner resource links prevent overlapping assignments, forward and backward passes determine earliest and latest positions, and usable slack identifies tasks that can move without delaying the finish date.
+P0139 [Normal]  :: The interface, local API, database and scheduler use stable project, task and finding identifiers. The scheduler reads validated data and returns results without direct database access. Saved project history and backups remain local. Optional AI and collaboration are separate dependencies, so their failure does not prevent local schedule calculation.
+P0140 [Heading 2]  :: 3.6 Trade-off Analysis
+P0141 [Normal]  :: Table 3.6 Design trade-off analysis
+P0143 [Heading 2]  :: 3.7 Sustainability, Ethics, Safety, Risk & Security
+P0144 [Normal]  :: Table 3.7 Sustainability, ethics, safety and security evidence
+P0146 [Normal]  :: Table 3.8 Risk register
+P0148 [Normal] pageBreakBefore :: CHAPTER 4
+P0149 [Normal]  :: IMPLEMENTATION, TESTING & RESULTS, PROJECT MANAGEMENT
+P0150 [Heading 2]  :: 4.1 Development Approach & Resources
+P0151 [Normal]  :: Development followed an incremental, test-driven engineering approach. The team first defined a validated domain model for projects, tasks, dependencies, requirements, work records, issues, members and recovery scenarios. The browser preview, NetworkX bridge, SQLite persistence, upload analysis, daily planning, recovery safeguards, team intelligence, AI boundaries and optional collaboration were added in stages. Unit, API, lifecycle, recovery and full-capability tests used isolated databases so normal saved projects were not used as test data.
+P0152 [Normal]  :: Table 4.1 Development resources and modern tools
+P0154 [Heading 2]  :: 4.2 Hardware / Software / Fabrication Implementation & Modern Tools Used
+P0155 [Normal]  :: Software Implementation
+P0156 [Normal]  :: The React interface sends validated project data to the local Node.js service. SQLite stores the canonical project together with normalized tasks, dependencies, requirements, issues, analysis runs and audit history. Through private standard input and output, the Python bridge builds the NetworkX dependency and shared-owner resource graph, computes the schedule and returns validated results. Imported files are inspected only as data and are never executed.
+P0157 [Normal]  :: No dedicated hardware or fabrication was required. Development and testing used an existing Windows computer. The core edition does not require a cloud database; the optional Teamspace uses PostgreSQL. Supabase is not part of the implemented architecture.
+P0159 [Normal]  :: Fig. 4.1 DeadlineZero project overview interface
+P0160 [Heading 2]  :: 4.3 Test Plan & Verification
+P0161 [Normal]  :: The test plan was defined before the results were summarized. It covers input validation, schedule calculation, work submission, recovery safeguards, upload handling, local persistence and optional collaboration behaviour.
+P0162 [Normal]  :: Table 4.2 Test plan and verification
+P0164 [Heading 2]  :: 4.4 Results
+P0165 [Normal]  :: Table 4.3 Verification results
+P0167 [Heading 2]  :: 4.5 Data Analysis & Engineering Judgment
+P0168 [Normal]  :: The verification evidence shows that the implemented workflow can calculate dependency- and owner-aware schedules, update remaining effort once, replan unfinished work and compare recovery scenarios without silently changing the saved project. The result does not demonstrate a universally accurate completion date because forecast accuracy depends on the effort, progress, dependencies and capacity entered by the user. Static file findings also cannot prove that a running project is error-free.
+P0169 [Normal]  :: The engineering judgment is therefore to present each date as a conditional estimate, expose the assumptions that control it and keep recovery changes reviewable. A deterministic scheduler was retained as the authority because it is repeatable and inspectable. AI remains optional because model availability and response quality cannot be treated as project evidence.
+P0170 [Heading 2]  :: 4.6 Comparison with Existing Solutions & Achievement of Objectives
+P0171 [Normal]  :: Table 4.4 Achievement of objectives
+P0173 [Heading 2]  :: 4.7 Strengths & Limitations
+P0174 [Normal]  :: Strengths
+P0175 [Normal]  :: • Transparent dependency- and owner-aware schedule with critical path and slack.
+P0176 [Normal]  :: • Local canonical storage, audit history and recoverable backups.
+P0177 [Normal]  :: • Evidence-linked findings and reviewable recovery changes.
+P0178 [Normal]  :: • Protected-scope checks and usable computed fallback without AI.
+P0179 [Normal]  :: • Responsive interface and optional collaboration separated from the local core.
+P0180 [Normal]  :: Limitations
+P0181 [Normal]  :: • Forecast quality depends on accurate estimates, progress, dependencies and availability.
+P0182 [Normal]  :: • Static inspection supports selected formats and does not replace compilation or runtime tests.
+P0183 [Normal]  :: • The staffing recommendation is bounded and does not claim a global optimum.
+P0184 [Normal]  :: • Optional AI and collaboration depend on external components and permissions.
+P0185 [Normal]  :: • Calibrated probability forecasting is not implemented because no validated historical dataset is available.
+P0186 [Heading 2] pageBreakBefore :: 4.8 Project Planning, Roles & Budget
+P0187 [Normal]  :: Table 4.5 Project milestones
+P0189 [Normal]  :: Table 4.6 Assigned responsibilities
+P0191 [Normal]  :: Table 4.7 Project budget
+P0193 [Normal]  :: CHAPTER 5
+P0194 [Normal]  :: CONCLUSION, FUTURE WORK AND REFLECTION
+P0195 [Heading 2]  :: 5.1 Conclusion
+P0196 [Normal]  :: This project designed, implemented and evaluated DeadlineZero, a local-first intelligent software project recovery platform. The system combines tasks, dependencies, remaining effort, owners, skills, availability, progress, issues and protected obligations in one validated model. Its Python and NetworkX engine calculates dependency- and resource-aware schedules, critical path, slack, working-day finish dates and deadline delay. SQLite preserves projects and histories, bounded static analysis reports supported file findings, and recovery, assignment and staffing simulations show schedule effects before application.
+P0197 [Normal]  :: Verification demonstrated the implemented workflow through 615 source checks, a 20-step full-capability sample, 11 lifecycle groups and 10 recovery checks. The main contribution is traceability: users can see which evidence produced a risk, which tasks control the finish date, what capacity the schedule assumes and which reviewed change alters the result. The forecast remains an estimate rather than a guarantee, and static inspection remains bounded by the supported evidence.
+P0198 [Heading 2]  :: 5.2 Future Work
+P0199 [Normal]  :: • Add compiler and test integrations for more languages inside a controlled resource-limited sandbox.
+P0200 [Normal]  :: • Support project-specific holidays, time zones and more flexible working calendars.
+P0201 [Normal]  :: • Evaluate calibrated forecasting after collecting consented and representative historical completion data.
+P0202 [Normal]  :: • Extend bounded staffing heuristics with additional transparent resource-optimization methods.
+P0203 [Normal]  :: • Add deeper continuous-integration, issue and repository evidence while keeping credentials read-only and local.
+P0204 [Heading 2]  :: 5.3 Professional Learning & Individual Reflection
+P0205 [Normal]  :: New Knowledge Acquired
+P0206 [Normal]  :: • Directed acyclic graphs, critical path, slack and shared-resource scheduling.
+P0207 [Normal]  :: • Transactional local storage, recoverable histories and bounded file inspection.
+P0208 [Normal]  :: • Evidence-grounded AI boundaries and explicit treatment of forecast uncertainty.
+P0209 [Normal]  :: Engineering & Professional Skills Developed
+P0210 [Normal]  :: • Full-stack integration using React, TypeScript, Node.js, SQLite, Python and NetworkX.
+P0211 [Normal]  :: • Requirements traceability, input validation, test planning and engineering risk analysis.
+P0212 [Normal]  :: • Clear communication of assumptions, limitations and reviewable design decisions.
+P0213 [Normal]  :: Individual Reflection - Emad Mohammed Abdullah Farooqui
+P0214 [Normal]  :: The most difficult problem was keeping dependency, shared-owner capacity and working-day calculations consistent across browser previews and saved NetworkX schedules. It was addressed through stable task identifiers, explicit validation and parity tests. The key decision was to retain a deterministic scheduler instead of a trained risk model because no validated historical dataset existed. Independent learning focused on NetworkX graph algorithms, persistent local services and evidence-grounded recovery. If repeated, the system would add project-specific calendars and controlled runtime verification earlier.
+P0215 [Normal]  :: Individual Reflection - Praveen S
+P0216 [Normal]  :: The most difficult problem was organizing varied project evidence into clear requirements, test cases and report statements without overstating the result. It was addressed by separating recorded facts, calculations, assumptions and missing evidence. The key decision was to keep AI optional and prevent it from changing task records directly. Independent learning focused on requirements review, input evidence, usability checking and responsible technical documentation. If repeated, more real-team feedback and broader test data would be collected from the beginning.
+P0217 [Heading 1] pageBreakBefore :: REFERENCES
+P0219 [Normal]  :: [1] NetworkX Developers, “Directed acyclic graph algorithms,” NetworkX 3.7 Documentation, 2026.
+P0220 [Normal]  :: [2] SQLite Consortium, “Transactions and atomic commit,” SQLite Documentation, 2026.
+P0221 [Normal]  :: [3] OWASP Foundation, “File Upload Cheat Sheet,” OWASP Cheat Sheet Series, 2026.
+P0222 [Normal]  :: [4] OWASP Foundation, “Input Validation Cheat Sheet,” OWASP Cheat Sheet Series, 2026.
+P0223 [Normal]  :: [5] ISO/IEC/IEEE 29148:2018, Systems and software engineering - Life cycle processes - Requirements engineering.
+P0224 [Normal]  :: [6] ISO/IEC 25010:2023, Systems and software engineering - Systems and software quality models.
+P0225 [Normal]  :: [7] World Wide Web Consortium, “Web Content Accessibility Guidelines 2.2,” 2023.
+P0226 [Normal]  :: [8] Node.js Project and React Team, “Node.js and React official documentation,” 2026.
+P0227 [Normal]  :: [9] Ollama and OpenRouter, “Local model API and NVIDIA Nemotron free-model documentation,” 2026.
+P0228 [Normal]  :: [10] Google, “OAuth 2.0 for Web Server Applications,” 2026.
+P0229 [Heading 1] pageBreakBefore :: APPENDICES
+P0231 [Heading 2]  :: Appendix A - Detailed Calculations
+P0232 [Normal]  :: For each task, remaining working days are obtained by dividing remaining effort by the assigned member's recorded daily capacity and rounding upward. Dependency order is calculated before resource links are applied. A forward pass determines earliest positions; a backward pass determines latest positions; the difference is usable slack. Tasks with no usable slack and a controlling path to the finish date form the reported critical path.
+P0234 [Heading 2]  :: Appendix B - Engineering Drawings / Schematics
+P0235 [Normal]  :: The complete system architecture is provided in Fig. 3.1. It shows the user interface, local Node.js service, SQLite canonical storage, Python and NetworkX scheduling engine, optional AI explanation layer and separate optional collaboration boundary.
+P0236 [Heading 2]  :: Appendix C - Source Code / Code Repository Information
+P0237 [Normal]  :: The complete source code is maintained separately in the approved project repository. The following excerpt represents the essential dependency graph operation used by the scheduling bridge:
+P0238 [Normal]  :: graph = nx.DiGraph()
+P0239 [Normal]  :: for task in project["tasks"]:
+P0240 [Normal]  ::     graph.add_node(task["id"], hours=task["remainingHours"])
+P0241 [Normal]  ::     for dependency in task["dependencies"]:
+P0242 [Normal]  ::         graph.add_edge(dependency, task["id"])
+P0243 [Normal]  :: order = list(nx.topological_sort(graph))
+P0244 [Normal]  :: critical_path = nx.dag_longest_path(graph, weight="weight")
+P0245 [Heading 2]  :: Appendix D - Datasheets
+P0246 [Normal]  :: Not applicable. The project is software-only and uses no dedicated hardware component requiring a manufacturer datasheet.
+P0247 [Heading 2]  :: Appendix E - Experimental / Raw Data
+P0248 [Normal]  :: The verification evidence used in the evaluation is summarized in Table 4.3. Test databases were isolated from normal saved project data, and result counts were recorded from the configured source, lifecycle, recovery and full-capability workflows.
+P0249 [Heading 2]  :: Appendix F - Ethics / Institutional Approval
+P0250 [Normal]  :: No human-subject experiment or sensitive institutional dataset was used. The implemented design avoids surveillance and productivity scoring, keeps canonical data local, requires explicit permission for optional provider access and presents forecasts as conditional estimates.
+P0251 [Heading 2]  :: Appendix G - Project Meeting / Progress Records
+P0252 [Normal]  :: Project progress followed the seven implementation stages recorded in Table 4.5: requirements, scheduling, local workspace, analysis, recovery, optional integrations and final verification/documentation.
+P0253 [Heading 2]  :: Appendix H - User / Industry Feedback
+P0254 [Normal]  :: Formal external user or industry feedback was not included in the verified project evidence. Pilot evaluation with real project teams is identified as future work.
+P0255 [Heading 2]  :: Appendix I - Publications / Patents / Competitions / Product Outcomes
+P0256 [Normal]  :: The verified outcome is a working academic software prototype and its technical documentation. No publication, patent or competition outcome is claimed.
+P0257 [Heading 2]  :: Appendix J - Individual Contribution Evidence
+P0258 [Normal]  :: Individual responsibilities and approximate contribution are recorded in the Individual Contribution Statement and Table 4.6. Project artefacts include the validated project model, scheduling bridge, interface, test evidence and report sections associated with those responsibilities.
+P0259 [Heading 1] pageBreakBefore :: CAPSTONE PROJECT OUTCOME MAPPING SHEET
+P0261 [Normal]  :: To be completed by the department/faculty assessor.
+TABLE 0 [Normal Table] 2x2
+  COURSE COORDINATOR |                 COURSE FACULTY
+  Dr. K. Anita Davamani / Professor - CSE / Computer Science and Engineering / SIMATS Engineering / Chennai-602105 |                   Dr. Gnanavel V K /                   Project Supervisor /                   Computer Science and Engineering /                   SIMATS Engineering /                   Chennai-602105
+TABLE 1 [Normal Table] 4x6
+  Student Name / Register No. | Specific Responsibilities | Design & Development Contribution | Testing & Analysis Contribution | Report Contribution | Approx. Contribution (%)
+  Emad Mohammed Abdullah Farooqui / (192511019) | Project model, recovery workflow and interface integration | Scheduling workflow, local backend integration and evidence views | Lifecycle, recovery and full-capability verification | Architecture, implementation, results and final integration | 50%
+  Praveen S / (192421252) | Requirements review, task modelling and test evidence | Project data preparation, interface review and documentation support | Input, usability and result verification | Literature, requirements, risks and presentation review | 50%
+  Total |  |  |  |  | 100%
+TABLE 2 [Normal Table] 15x3
+  Sl. No. | Title | Page No.
+  i | CERTIFICATE FROM THE SUPERVISOR | ii
+  ii | DECLARATION BY THE CANDIDATE | iii
+  iii | INDIVIDUAL CONTRIBUTION STATEMENT | iv
+  iv | ABSTRACT | v
+  v | LIST OF FIGURES | vi
+  vi | LIST OF TABLES | vii
+  vii | LIST OF ABBREVIATIONS | viii
+  1 | CHAPTER 1: Introduction | 11
+  2 | CHAPTER 2: Literature Review | 13
+  3 | CHAPTER 3: Engineering Design & Trade-offs, Sustainability, Ethics, Safety, Risk & Security | 15
+  4 | CHAPTER 4: Implementation, Testing & Results, Project Management | 20
+  5 | CHAPTER 5: Conclusion & Reflection | 25
+   | References | 27
+   | Appendices | 28
+TABLE 3 [Normal Table] 3x3
+  Figure No. | Figure Name | Page No.
+  3.1 | DeadlineZero system architecture | 17
+  4.1 | DeadlineZero project overview interface | 21
+TABLE 4 [Normal Table] 16x3
+  Table No. | Table Name | Page No.
+  3.1 | Stakeholder requirements | 15
+  3.2 | Functional and non-functional requirements | 15
+  3.3 | Applicable standards | 16
+  3.4 | Design specifications | 16
+  3.5 | Alternative solution evaluation | 17
+  3.6 | Design trade-off analysis | 18
+  3.7 | Sustainability, ethics, safety and security evidence | 18
+  3.8 | Risk register | 19
+  4.1 | Development resources and modern tools | 20
+  4.2 | Test plan and verification | 21
+  4.3 | Verification results | 22
+  4.4 | Achievement of objectives | 23
+  4.5 | Project milestones | 24
+  4.6 | Assigned responsibilities | 24
+  4.7 | Project budget | 24
+TABLE 5 [Normal Table] 8x3
+  Symbol | Description | Unit
+  API | Application Programming Interface | -
+  CPM | Critical Path Method | -
+  DAG | Directed Acyclic Graph | -
+  SSE | Server-Sent Events | -
+  UI | User Interface | -
+  WAL | Write-Ahead Log | -
+  WCAG | Web Content Accessibility Guidelines | -
+TABLE 6 [Normal Table] 6x4
+  Existing Approach | Advantages | Limitations | Relevance to Proposed Work
+  Jira | Detailed issue tracking, workflows and team reporting | Forecasting and recovery depend on configuration and external services | Shows the need for task traceability but not a local evidence-first recovery engine
+  Trello | Simple visual boards and low learning effort | Limited dependency, resource and protected-scope analysis | Supports the usability target for small teams
+  Confluence | Strong collaborative documentation and knowledge pages | Not a deterministic scheduling or recovery system | Supports evidence and report organisation
+  Generic AI planner | Natural-language explanation and rapid suggestions | May be ungrounded, non-deterministic or provider dependent | Motivates the bounded explanation-only AI layer
+  DeadlineZero | Local evidence, NetworkX schedule, protected recovery and offline backup | Forecast quality depends on the accuracy of saved inputs | Integrated contribution of this project
+TABLE 7 [Normal Table] 5x2
+  Stakeholder | Requirement
+  Team leader | Review project evidence, forecast finish date and compare recovery scenarios before applying changes.
+  Team member | Receive clear daily assignments based on dependencies, skills and recorded availability.
+  Student or small team | Use the main planning workflow locally without mandatory paid services.
+  Reviewer | Trace findings, calculations and report statements to saved evidence and test results.
+TABLE 8 [Normal Table] 8x3
+  Requirement | Type | Measurable Target
+  Validate task dependencies | Functional | Reject missing links, self-dependencies and cycles before scheduling
+  Calculate schedule | Functional | Return critical path, slack, working days, finish date and delay
+  Record progress | Functional | Update remaining effort once and replan unfinished work
+  Protect mandatory scope | Functional | Block removal of security, required testing, compliance and core outcomes
+  Preserve local data | Non-functional | Transactional SQLite storage and recoverable backups
+  Remain usable without AI | Non-functional | Computed analysis available when models or providers are unavailable
+  Support responsive access | Non-functional | Readable and operable desktop and mobile interface
+TABLE 9 [Normal Table] 6x3
+  Standard / Code | Requirement | How Applied in This Project
+  ISO/IEC/IEEE 29148:2018 | Requirements definition and traceability | Validated project fields, explicit scope and requirement-linked recovery checks
+  ISO/IEC 25010:2023 | Software quality model | Reliability, usability, maintainability, security and portability criteria
+  OWASP File Upload Cheat Sheet | Safe handling of uploaded content | Bounded sizes, allowed formats, path validation and no code execution
+  OWASP Input Validation Cheat Sheet | Reject malformed or unsafe input | Schema validation for requests, imports and persisted data
+  WCAG 2.2 | Accessible web content | Readable contrast, labels, keyboard operation and responsive navigation
+TABLE 10 [Normal Table] 7x4
+  Parameter | Target / Requirement | Unit | Priority
+  Task effort | Positive remaining effort with reviewable corrections | hours | High
+  Daily capacity | Weekday availability stored for each member | hours/day | High
+  Dependency graph | Directed and acyclic before schedule calculation | valid/invalid | High
+  Forecast output | Finish date, critical path, slack and delay | date/days | High
+  Upload handling | Bounded supported files inspected only as data | file count/size | High
+  Core operating cost | No mandatory paid provider for local workflow | INR | Medium
+TABLE 11 [Normal Table] 7x5
+  Criterion | Weight | Alternative 1 | Alternative 2 | Alternative 3
+  Performance | 30% | 2/5 | 3/5 | 5/5
+  Cost | 20% | 4/5 | 2/5 | 5/5
+  Safety | 20% | 3/5 | 2/5 | 5/5
+  Sustainability | 10% | 3/5 | 2/5 | 4/5
+  Reliability | 20% | 2/5 | 2/5 | 5/5
+  Weighted score | 100% | 2.7/5 | 2.3/5 | 4.8/5
+TABLE 12 [Normal Table] 5x5
+  Design Decision | Alternative Considered | Benefit | Disadvantage | Final Decision & Justification
+  Deterministic schedule | Trained risk model | Transparent and repeatable | Depends on input quality | Selected because no validated historical training dataset exists
+  SQLite local storage | Mandatory cloud database | Privacy, offline use and low cost | Single-device canonical copy | Selected for the main edition; collaboration remains optional
+  Static upload inspection | Execute uploaded projects | Lower security risk | Cannot prove runtime correctness | Selected; findings are explicitly bounded
+  Explanation-only AI | AI-controlled planning | Human review and deterministic dates | Less autonomous | Selected to protect evidence and approval boundaries
+TABLE 13 [Normal Table] 5x4
+  Domain | Consideration | Evidence Evaluated | Impact on Final Decision
+  Sustainability | Avoid unnecessary always-on services | Core workflow runs locally and optional services are separable | Local computation and recoverable offline copies selected
+  Ethics | Avoid blame, surveillance and unsupported certainty | Forecasts depend on recorded assumptions and missing evidence | No productivity scoring; estimates labelled as conditional
+  Health & Safety | Prevent excessive or impossible workloads | Daily capacity and shared ownership affect the schedule | Work plans are limited by recorded availability
+  Security | Treat uploaded content and credentials as untrusted | OWASP guidance, bounded parsers and least privilege | No uploaded code execution; local credentials and explicit permission
+TABLE 14 [Normal Table] 7x6
+  Risk | Likelihood | Severity | Risk Level | Mitigation | Residual Risk
+  Incorrect effort or capacity data | Medium | High | High | Expose assumptions and require review | Medium
+  Dependency cycle | Medium | High | High | Reject graph before scheduling | Low
+  Unsafe uploaded content | Medium | High | High | Size, path and format bounds; no execution | Medium
+  AI produces unsupported advice | Medium | Medium | Medium | Ground by identifiers; computed fallback; no direct mutation | Low
+  Local data loss | Low | High | Medium | Transactional storage and recoverable backups | Low
+  Unauthorized shared access | Low | High | Medium | Role checks, OAuth scope limits and audit history | Low
+TABLE 15 [Normal Table] 8x3
+  Tool / Software / Equipment | Purpose | Stage Used
+  React, TypeScript and Vite | Responsive project workspace, reports, timelines and planning interface | Interface design and implementation
+  Node.js | Local API, validation, imports, persistence and backup orchestration | Backend implementation
+  SQLite | Projects, tasks, histories, findings, audits and recovery copies | Storage and verification
+  Python and NetworkX | DAG validation, resource links, critical path, slack and forecast dates | Scheduling engine
+  Zod and bounded parsers | Request, saved-data, upload, archive and path validation | Input and security controls
+  Ollama and guarded Nemotron | Optional evidence explanation with computed fallback | AI assistance
+  PostgreSQL, Google OAuth and SSE | Optional role-based Teamspace and live updates | Collaboration extension
+TABLE 16 [Normal Table] 7x3
+  Requirement | Test Method | Acceptance Criterion
+  Valid dependency schedule | Run source and sample project checks | Critical path, slack, finish date and delay returned without cycle
+  Progress update | Submit daily work and repeat the request | Remaining effort changes once; replay does not duplicate progress
+  Protected scope | Simulate removal of mandatory tasks | Security, required testing, compliance and core outcomes are rejected
+  Safe upload analysis | Inspect supported and invalid files and archives | Bounded findings with no uploaded code execution
+  Recoverable local data | Exercise database history and backup workflow | Saved project and recovery copy remain readable
+  Role-controlled collaboration | Exercise shared routes and live update behaviour | Only authorized roles can read or modify permitted records
+TABLE 17 [Normal Table] 7x4
+  Specification | Required Value | Achieved Value | Status (Pass/Fail)
+  Source verification | All configured checks pass | 615 source checks passed | Pass
+  Full-capability workflow | Complete sample lifecycle | 20-step sample completed | Pass
+  Lifecycle coverage | Core lifecycle groups pass | 11 lifecycle groups passed | Pass
+  Recovery safeguards | Protected recovery checks pass | 10 recovery checks passed | Pass
+  Schedule outputs | Critical path, slack, date and delay | Returned for validated projects | Pass
+  AI fallback | Computed analysis remains available | Local computed fallback retained | Pass
+TABLE 18 [Normal Table] 7x3
+  Objective | Evidence | Achievement
+  Import and manage reviewed project evidence | Project, task, file, folder, ZIP, table and GitHub workflows | Fully Achieved
+  Model dependencies, effort, owners, skills and capacity | Validated domain model and persistent local records | Fully Achieved
+  Calculate critical path, slack and finish date | Python and NetworkX schedule output | Fully Achieved
+  Replan after missed or completed work | Daily submissions and automatic remaining-work schedule | Fully Achieved
+  Protect mandatory work during recovery | Recovery checks reject protected cuts | Fully Achieved
+  Provide explainable optional AI | Local or permission-bound explanation with computed fallback | Partially Achieved
+TABLE 19 [Normal Table] 8x3
+  Stage | Planned Work | Completion Evidence
+  1 | Requirements and project model | Validated project, task, dependency and requirement schema
+  2 | Scheduling engine | NetworkX bridge, critical path, slack and working-day forecast
+  3 | Local workspace | React interface, Node.js service and SQLite persistence
+  4 | Analysis and daily planning | Bounded file findings and daily workload workflow
+  5 | Recovery and team intelligence | Protected scope, reassignment and staffing simulations
+  6 | AI and collaboration boundaries | Local/free explanation controls and optional Teamspace
+  7 | Verification and documentation | Source, lifecycle, recovery and report evidence
+TABLE 20 [Normal Table] 3x3
+  Student | Assigned Responsibility | Actual Contribution
+  Emad Mohammed Abdullah Farooqui | Project model, recovery workflow and integration | Scheduling workflow, local backend integration, test execution and report integration
+  Praveen S | Requirements review, task modelling and evidence | Data preparation, interface review, verification support and report review
+TABLE 21 [Normal Table] 6x3
+  Item | Estimated Cost | Actual Cost
+  Existing development computer | No additional purchase | INR 0 additional
+  React, Node.js, Python, NetworkX and SQLite | Open-source software | INR 0
+  Local database and backups | Included in existing storage | INR 0 additional
+  Optional AI route | Free-only permission or local model | INR 0 for verified workflow
+  Total additional project cost | INR 0 | INR 0
+TABLE 22 [Normal Table] 6x3
+  Calculation Item | Input | Output
+  Task duration | Remaining effort and daily capacity | Rounded working-day duration
+  Dependency order | Validated prerequisite edges | Topological task sequence
+  Resource order | Tasks sharing one assigned member | Non-overlapping resource links
+  Critical path | Dependency and resource graph | Controlling task sequence and finish date
+  Deadline delay | Forecast finish and target date | Working-day delay or remaining buffer
+TABLE 23 [Normal Table] 15x3
+  Outcome Evidence | SO / Area | Location in This Report
+  Complex engineering problem formulation | SO1 | Ch. 1, Ch. 2
+  Engineering design under constraints | SO2 | Ch. 3
+  Written/oral technical communication | SO3 | Whole report + Viva
+  Ethics and professional responsibility | SO4 | Ch. 3 (3.7)
+  Teamwork and leadership | SO5 | Ch. 4 (4.8)
+  Experimentation, analysis, engineering judgment | SO6 | Ch. 4 (4.3-4.6)
+  Independent acquisition of new knowledge | SO7 | Ch. 5 (5.3)
+  Standards | SO2 | Ch. 3 (3.2)
+  Sustainability and societal/environmental impact | SO2/SO4 | Ch. 3 (3.7)
+  Risk assessment and mitigation | SO2/SO4 | Ch. 3 (3.7)
+  Security considerations | Relevant SO | Ch. 3 (3.7)
+  Integrated/system-level engineering | SO1/SO2 | Ch. 3 (3.5)
+  Project planning and management | SO5 | Ch. 4 (4.8)
+  Individual contribution | SO1-SO7 | Contribution Statement + Ch. 4 (4.8)

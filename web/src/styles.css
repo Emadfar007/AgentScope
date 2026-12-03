@@ -14,3 +14,41 @@
 /* Keep task boundaries, outcomes, and helper text legible at small desktop sizes. */
 .page-heading p,.panel-heading p,.contract-intro,.field-hint,.checkbox-row,.safety-note p,.small-empty p,.graph-empty>span,.graph-legend,.bottom-status,.call-description>span,.call-meta,.audit-list time,.audit-footnote,.evaluation-notice p>span,.metric-card p,.task-modal>p,.task-help,.login-form>p,.demo-login-note p{color:#6f7d94}.field,.contract-panel .field textarea:disabled,.run-title-button strong,.call-description strong,.audit-type,.tool-card h2{color:#52617b}.run-title-button small,.mode-label,.date-cell,.run-tabs-meta,.call-summary time,.graph-empty strong,.metric-card>span,.tool-card>p,.tool-card summary,.version-strip,.login-security,.demo-login-note strong,.demo-login-note code{color:#748197}.panel-heading p,.contract-intro,.field-hint,.checkbox-row,.graph-empty>span,.graph-legend,.call-description>span,.audit-footnote,.metric-card p,.task-help p{font-size:10px}.run-title-button strong{font-size:12px}.run-title-button small,.mode-label,.date-cell{font-size:10px!important}.badge-allow{color:#347b56}.badge-block{color:#a34848}.badge-review{color:#8a6528}.badge-neutral{color:#65738d}.badge-locked{color:#6267a8}.runs-table th{color:#748197;font-size:9px}.empty-state p{color:#748197;font-size:11px}.empty-state h2{color:#5e6e89}.approval-effect,.approval-card .reason-list{color:#806b4b}.approval-details span,.approval-footer>span,.expiry{color:#8c7653}.call-result,.summary-content{color:#5f6f88}.reason-list{color:#66758d}.eyebrow{color:#6f7d95}.sidebar-label,.sidebar-note p,.local-indicator,.user-row span{color:#8c9db9}.sidebar nav>button{color:#a9b6ce}.sidebar nav>button.active{color:#d6d7ff}.workspace-footer{color:#79869c}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Reference-led 2.5D security flow: the graph remains live Cytoscape data, not a raster mock. */
+.graph-panel{background:#0b1018;border:0;box-shadow:0 18px 42px #18243f24;color:#e8edf6}
+.graph-panel .panel-heading{background:#111720;border-bottom:1px solid #293240;padding:19px 21px}
+.graph-panel .panel-heading h2{color:#f3f6fb;font-size:13px}
+.graph-panel .panel-heading h2 svg{color:#7bcbd1}
+.graph-panel .panel-heading p{color:#9aa8ba;font-size:10px;max-width:620px}
+.graph-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0}
+.graph-blocked-status{display:inline-flex;align-items:center;gap:6px;border:1px solid #71313c;background:#27151c;color:#ff9aa5;border-radius:999px;padding:6px 9px;font-size:8px;font-weight:700;letter-spacing:.35px;white-space:nowrap}
+.graph-blocked-status svg{color:#ff6070}
+.graph-detection-status{display:inline-flex;align-items:center;gap:6px;border:1px solid #665024;background:#251f12;color:#f5c86e;border-radius:999px;padding:6px 9px;font-size:8px;font-weight:700;letter-spacing:.35px;white-space:nowrap}
+.graph-detection-status svg{color:#ffbc3e}
+.graph-panel .graph-controls{display:flex;gap:6px}
+.graph-panel .graph-controls .icon-button{border:1px solid #303a49;background:#171e29;color:#bac5d5;padding:6px;min-width:29px;min-height:29px}
+.graph-panel .graph-controls .icon-button:hover{background:#222c3a;border-color:#506074;color:#fff}
+.graph-panel .graph-controls .icon-button:active{background:#0c1118}
+.graph-canvas-shell{height:440px;width:100%;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 48% 45%,#1b2632 0,#101720 47%,#080c12 100%)}
+.graph-grid-plane{position:absolute;z-index:0;inset:-55%;pointer-events:none;background-image:linear-gradient(#7c89982e 1px,transparent 1px),linear-gradient(90deg,#7c89982e 1px,transparent 1px);background-size:50px 50px;transform:perspective(780px) rotateX(55deg) rotateZ(-8deg) scale(1.48);transform-origin:50% 48%;mask-image:radial-gradient(circle at 50% 50%,#000 35%,transparent 76%)}
+.graph-canvas-vignette{position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(circle at 48% 45%,transparent 28%,#070b11b3 100%),linear-gradient(180deg,#080c121c,#080c126e)}
+.graph-canvas{position:absolute!important;z-index:2;inset:0;width:100%!important;height:100%!important;background:none!important;touch-action:none;cursor:grab;outline:0}
+.graph-canvas:active{cursor:grabbing}
+.graph-canvas:focus-visible{outline:3px solid #8b8ff2;outline-offset:-4px}
+.graph-panel .graph-legend{min-height:46px;padding:11px 18px;display:flex;align-items:center;justify-content:flex-start;gap:20px;flex-wrap:wrap;border-top:1px solid #252d39;background:#090d13;color:#a8b4c5;font-size:9px}
+.graph-panel .graph-legend span{display:flex;align-items:center;gap:7px}
+.graph-panel .graph-legend em{margin-left:auto;color:#78869a;font-style:normal;font-size:8px}
+.graph-panel .legend-line{width:22px;border-top-width:2px;border-color:#ff7926;box-shadow:0 0 7px #ff5b1866}
+.graph-panel .legend-line.observed{border-top-style:solid}
+.graph-panel .legend-line.dotted{border-color:#8ea5be;border-top-style:dotted;box-shadow:none}
+.graph-panel .legend-line.blocked{border-color:#ff5264;border-top-style:dashed;box-shadow:0 0 7px #ff253f55}
+.neon-graph-empty{height:320px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1b2632 0,#101720 48%,#080c12 100%);color:#a9b5c6}
+.neon-graph-empty>*:not(.graph-grid-plane){position:relative;z-index:2}
+.neon-graph-empty .empty-graph-icon{border-color:#425064;color:#7dcbd0;background:#101a23;box-shadow:0 12px 30px #0006}
+.neon-graph-empty strong{color:#e3e9f2;font-size:12px}
+.neon-graph-empty>span{color:#93a2b5;font-size:10px;max-width:440px;text-align:center;padding:0 20px}
+@media(min-width:1550px){.graph-canvas-shell{height:500px}}
+@media(max-width:1000px){.graph-canvas-shell{height:460px}}
+@media(max-width:760px){.graph-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.graph-heading-actions{width:100%;justify-content:space-between}.graph-canvas-shell{height:410px}.graph-panel .graph-legend{gap:13px;padding:12px}.graph-panel .graph-legend em{width:100%;margin-left:0}.graph-grid-plane{inset:-70%;background-size:42px 42px}}
+@media(max-width:560px){.graph-heading-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.graph-blocked-status,.graph-detection-status{font-size:7px;justify-content:center;padding:6px}.graph-heading-actions .graph-controls{grid-column:1/-1;justify-content:flex-end}.graph-panel .panel-heading p{font-size:9px}.graph-canvas-shell{height:420px}.graph-panel .graph-legend{font-size:7px}.graph-panel .legend-line{width:16px}}

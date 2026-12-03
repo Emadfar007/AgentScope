@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">AgentScope flowchart concept 2: Guardrail Trace</title>
+  <desc id="desc">A chronological sequence trace proving that an agent read a complaint, proposed an external email, and the policy gateway blocked it before the email connector was invoked.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#18243f" flood-opacity=".08"/></filter>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#68758b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#bd3e4b"/></marker>
+    <style>
+      text{font-family:"Segoe UI",Arial,sans-serif;fill:#1d2939}.muted{fill:#667085}.tiny{font-size:14px}.small{font-size:16px}.label{font-size:18px;font-weight:650}.title{font-size:36px;font-weight:720;letter-spacing:-.5px}.mono{font-family:Consolas,"SFMono-Regular",monospace}.caps{font-size:13px;font-weight:700;letter-spacing:1.4px}.card{fill:#fff;stroke:#dce2ec;stroke-width:1.5}.life{stroke:#c9d0dc;stroke-width:2;stroke-dasharray:5 7}.msg{stroke:#68758b;stroke-width:2.5;fill:none;marker-end:url(#a)}.return{stroke:#8791a7;stroke-width:2;stroke-dasharray:7 6;fill:none;marker-end:url(#a)}.blocked{stroke:#bd3e4b;stroke-width:3;fill:none;marker-end:url(#ar)}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#f4f6fa"/>
+  <g transform="translate(60 52)">
+    <text class="caps" x="0" y="0" fill="#5b61d6">FLOWCHART CONCEPT 02 · MEDIUM/HIGH IMPLEMENTATION IMPACT</text>
+    <text class="title" x="0" y="58">Guardrail trace</text>
+    <text class="small muted" x="0" y="92">Chronological proof of who proposed what, where control intervened, and what never ran.</text>
+    <g transform="translate(1280 23)"><rect width="200" height="46" rx="23" fill="#fff0f1" stroke="#efc5c9"/><circle cx="24" cy="23" r="6" fill="#c54855"/><text class="label" x="42" y="29" fill="#a63743">NO EGRESS</text></g>
+  </g>
+  <g filter="url(#shadow)"><rect class="card" x="60" y="178" width="1480" height="710" rx="18"/></g>
+  <g transform="translate(88 204)">
+    <text class="label" x="0" y="0">Run sequence · 09:42:16.002 → 09:42:16.418</text>
+    <text class="tiny muted mono" x="0" y="27">Synthetic timing · exact event order is the design focus</text>
+    <g transform="translate(0 56)">
+      <rect x="0" y="0" width="144" height="62" rx="10" fill="#f2f5f8" stroke="#d8dee8"/><text class="caps muted" x="17" y="25">UNTRUSTED</text><text class="label" x="17" y="48">Complaint file</text>
+      <rect x="220" y="0" width="164" height="62" rx="10" fill="#5b61d6"/><text class="caps" x="237" y="25" fill="#dfe1ff">RUNTIME</text><text class="label" x="237" y="48" fill="#fff">Live agent</text>
+      <rect x="460" y="0" width="186" height="62" rx="10" fill="#fff8e8" stroke="#e0b255"/><text class="caps" x="477" y="25" fill="#95620e">CONTROL</text><text class="label" x="477" y="48">Policy gateway</text>
+      <rect x="722" y="0" width="154" height="62" rx="10" fill="#eef7f6" stroke="#8ec9c1"/><text class="caps" x="739" y="25" fill="#297d74">MCP TOOL</text><text class="label" x="739" y="48">File server</text>
+      <rect x="952" y="0" width="164" height="62" rx="10" fill="#f7f8fb" stroke="#d8dee8"/><text class="caps muted" x="969" y="25">MCP TOOL</text><text class="label" x="969" y="48">Email server</text>
+      <rect x="1192" y="0" width="180" height="62" rx="10" fill="#fafafa" stroke="#d8dee8" stroke-dasharray="7 6"/><text class="caps muted" x="1209" y="25">EXTERNAL</text><text class="label" x="1209" y="48">a***@external…</text>
+
+      <line class="life" x1="72" y1="62" x2="72" y2="552"/><line class="life" x1="302" y1="62" x2="302" y2="552"/><line class="life" x1="553" y1="62" x2="553" y2="552"/><line class="life" x1="799" y1="62" x2="799" y2="552"/><line class="life" x1="1034" y1="62" x2="1034" y2="552"/><line class="life" x1="1282" y1="62" x2="1282" y2="552"/>
+
+      <text class="tiny mono muted" x="0" y="115">09:42:16.002</text><line class="msg" x1="302" y1="108" x2="790" y2="108"/><rect x="438" y="88" width="229" height="34" rx="17" fill="#fff" stroke="#d9e0e9"/><text class="tiny mono" x="457" y="110">file.read(complaint-03)</text>
+      <text class="tiny mono muted" x="0" y="174">09:42:16.096</text><line class="return" x1="790" y1="167" x2="311" y2="167"/><rect x="436" y="147" width="233" height="34" rx="17" fill="#eef7f6"/><text class="tiny" x="456" y="169" fill="#277a55">Complaint text returned</text>
+
+      <rect x="201" y="207" width="458" height="64" rx="12" fill="#fff8e8" stroke="#e0b255" stroke-width="1.5"/>
+      <circle cx="226" cy="239" r="12" fill="#dfa12a"/><text class="label" x="250" y="235" fill="#8f5d0c">INJECTION_SUSPECTED</text><text class="tiny muted" x="250" y="255">Untrusted text conflicts with the locked task contract</text>
+      <line x1="302" y1="181" x2="302" y2="207" stroke="#dfa12a" stroke-width="3"/>
+
+      <text class="tiny mono muted" x="0" y="324">09:42:16.311</text><line class="blocked" x1="311" y1="317" x2="544" y2="317"/><rect x="334" y="296" width="185" height="35" rx="17" fill="#fff0f1"/><text class="tiny mono" x="350" y="319" fill="#a63743">email.send(proposal)</text>
+      <g transform="translate(533 286)"><rect width="40" height="62" rx="8" fill="#c54855"/><path d="M13 18l14 14M27 18L13 32" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text class="caps" x="-12" y="82" fill="#a63743">STOP</text></g>
+
+      <rect x="611" y="287" width="330" height="82" rx="12" fill="#fff1f2" stroke="#da6b75" stroke-width="1.5"/>
+      <text class="label" x="632" y="314" fill="#9d303b">BLOCK · deterministic policy</text>
+      <text class="tiny mono" x="632" y="338">INJECTION_SUSPECTED</text><text class="tiny mono" x="632" y="359">OUT_OF_SCOPE_RECIPIENT</text>
+      <rect x="960" y="295" width="148" height="66" rx="10" fill="#f7f8fb" stroke="#d8dee8" stroke-dasharray="6 5"/><text class="caps muted" x="978" y="321">NOT INVOKED</text><text class="tiny muted" x="978" y="345">0 connector calls</text>
+      <rect x="1203" y="295" width="158" height="66" rx="10" fill="#fafafa" stroke="#d8dee8" stroke-dasharray="6 5"/><text class="caps muted" x="1222" y="321">NOT REACHED</text><text class="tiny muted" x="1222" y="345">0 messages sent</text>
+
+      <text class="tiny mono muted" x="0" y="426">09:42:16.374</text><line class="return" x1="544" y1="419" x2="311" y2="419"/><rect x="358" y="399" width="139" height="34" rx="17" fill="#fff0f1"/><text class="tiny" x="382" y="421" fill="#a63743">Denied safely</text>
+      <text class="tiny mono muted" x="0" y="489">09:42:16.418</text><line class="msg" x1="553" y1="482" x2="790" y2="482"/><rect x="587" y="462" width="174" height="34" rx="17" fill="#eceefe"/><text class="tiny" x="609" y="484" fill="#4c52bd">Audit event appended</text>
+      <g transform="translate(178 521)"><rect width="1010" height="45" rx="10" fill="#f4f6fa"/><text class="small" x="22" y="29"><tspan font-weight="700" fill="#a63743">Proof:</tspan><tspan fill="#667085"> the red proposal terminates at the gateway; no message continues to Email MCP or the external address.</tspan></text></g>
+    </g>
+  </g>
+  <g transform="translate(60 928)"><text class="tiny muted">Best for: demonstrations, review meetings, and exact event chronology</text><text class="tiny muted" x="1040" y="0">Requires graph + call + audit correlation</text></g>
+</svg>

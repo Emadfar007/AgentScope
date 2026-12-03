@@ -21,7 +21,7 @@ export default function ApprovalCards({ runId, approvals, onChanged, onError }: 
   };
   if (!pending.length) return null;
   return <section className="approvals-area" aria-label="Pending approvals">{pending.map(item => <article className="approval-card" key={item.id}>
-    <div className="approval-top"><div className="approval-icon"><ShieldAlert size={21} /></div><div><span className="eyebrow">Your decision is required</span><h2>Review this operation</h2></div><Remaining expiresAt={item.expiresAt} /></div>
+    <div className="approval-top"><div className="approval-icon"><ShieldAlert size={21} /></div><div><span className="approval-alert-label">Decision required</span><h2>Review this operation</h2></div><Remaining expiresAt={item.expiresAt} /></div>
     <div className="approval-details"><div><span>Tool</span><code>{item.toolKey}</code></div><div><span>Risk</span><strong>{item.riskLevel}</strong></div><div><span>Destination</span><strong>{item.preview?.destinations?.join(', ') || 'No outbound destination'}</strong></div></div>
     <p className="approval-effect">{item.preview?.summary || 'No preview available. Review the parameters carefully.'}</p>
     <ul className="reason-list">{(item.reasons || []).map((reason, index) => <li key={`${reason.code}-${index}`}>{reason.message}</li>)}</ul>

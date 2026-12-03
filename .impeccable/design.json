@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T05:23:45.783Z",
+  "title": "Design System: AgentScope",
+  "extensions": {
+    "colorMeta": {
+      "bg-0": {
+        "role": "neutral",
+        "displayName": "Deep Graphite Ground",
+        "tonalRamp": ["oklch(15% 0.013 256.9)", "oklch(25% 0.013 256.9)", "oklch(35% 0.013 256.9)", "oklch(45% 0.013 256.9)", "oklch(55% 0.013 256.9)", "oklch(65% 0.013 256.9)", "oklch(80% 0.013 256.9)", "oklch(95% 0.013 256.9)"]
+      },
+      "bg-1": {
+        "role": "neutral",
+        "displayName": "Shell Graphite",
+        "tonalRamp": ["oklch(15% 0.017 256.7)", "oklch(25% 0.017 256.7)", "oklch(35% 0.017 256.7)", "oklch(45% 0.017 256.7)", "oklch(55% 0.017 256.7)", "oklch(65% 0.017 256.7)", "oklch(80% 0.017 256.7)", "oklch(95% 0.017 256.7)"]
+      },
+      "bg-2": {
+        "role": "neutral",
+        "displayName": "Secondary Graphite",
+        "tonalRamp": ["oklch(15% 0.021 255.0)", "oklch(25% 0.021 255.0)", "oklch(35% 0.021 255.0)", "oklch(45% 0.021 255.0)", "oklch(55% 0.021 255.0)", "oklch(65% 0.021 255.0)", "oklch(80% 0.021 255.0)", "oklch(95% 0.021 255.0)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Instrument Surface",
+        "tonalRamp": ["oklch(15% 0.022 251.8)", "oklch(25% 0.022 251.8)", "oklch(35% 0.022 251.8)", "oklch(45% 0.022 251.8)", "oklch(55% 0.022 251.8)", "oklch(65% 0.022 251.8)", "oklch(80% 0.022 251.8)", "oklch(95% 0.022 251.8)"]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Instrument",
+        "tonalRamp": ["oklch(15% 0.028 251.2)", "oklch(25% 0.028 251.2)", "oklch(35% 0.028 251.2)", "oklch(45% 0.028 251.2)", "oklch(55% 0.028 251.2)", "oklch(65% 0.028 251.2)", "oklch(80% 0.028 251.2)", "oklch(95% 0.028 251.2)"]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Hover Instrument",
+        "tonalRamp": ["oklch(15% 0.034 252.6)", "oklch(25% 0.034 252.6)", "oklch(35% 0.034 252.6)", "oklch(45% 0.034 252.6)", "oklch(55% 0.034 252.6)", "oklch(65% 0.034 252.6)", "oklch(80% 0.034 252.6)", "oklch(95% 0.034 252.6)"]
+      },
+      "surface-recessed": {
+        "role": "neutral",
+        "displayName": "Recessed Field",
+        "tonalRamp": ["oklch(15% 0.017 252.7)", "oklch(25% 0.017 252.7)", "oklch(35% 0.017 252.7)", "oklch(45% 0.017 252.7)", "oklch(55% 0.017 252.7)", "oklch(65% 0.017 252.7)", "oklch(80% 0.017 252.7)", "oklch(95% 0.017 252.7)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Steel Line",
+        "tonalRamp": ["oklch(15% 0.029 248.8)", "oklch(25% 0.029 248.8)", "oklch(35% 0.029 248.8)", "oklch(45% 0.029 248.8)", "oklch(55% 0.029 248.8)", "oklch(65% 0.029 248.8)", "oklch(80% 0.029 248.8)", "oklch(95% 0.029 248.8)"]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Steel Line",
+        "tonalRamp": ["oklch(15% 0.038 250.3)", "oklch(25% 0.038 250.3)", "oklch(35% 0.038 250.3)", "oklch(45% 0.038 250.3)", "oklch(55% 0.038 250.3)", "oklch(65% 0.038 250.3)", "oklch(80% 0.038 250.3)", "oklch(95% 0.038 250.3)"]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Steel Line",
+        "tonalRamp": ["oklch(15% 0.026 248.9)", "oklch(25% 0.026 248.9)", "oklch(35% 0.026 248.9)", "oklch(45% 0.026 248.9)", "oklch(55% 0.026 248.9)", "oklch(65% 0.026 248.9)", "oklch(80% 0.026 248.9)", "oklch(95% 0.026 248.9)"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Signal White",
+        "tonalRamp": ["oklch(15% 0.008 253.9)", "oklch(25% 0.008 253.9)", "oklch(35% 0.008 253.9)", "oklch(45% 0.008 253.9)", "oklch(55% 0.008 253.9)", "oklch(65% 0.008 253.9)", "oklch(80% 0.008 253.9)", "oklch(95% 0.008 253.9)"]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Readable Steel",
+        "tonalRamp": ["oklch(15% 0.024 252.2)", "oklch(25% 0.024 252.2)", "oklch(35% 0.024 252.2)", "oklch(45% 0.024 252.2)", "oklch(55% 0.024 252.2)", "oklch(65% 0.024 252.2)", "oklch(80% 0.024 252.2)", "oklch(95% 0.024 252.2)"]
+      },
+      "text-3": {
+        "role": "neutral",
+        "displayName": "Muted Steel",
+        "tonalRamp": ["oklch(15% 0.033 254.4)", "oklch(25% 0.033 254.4)", "oklch(35% 0.033 254.4)", "oklch(45% 0.033 254.4)", "oklch(55% 0.033 254.4)", "oklch(65% 0.033 254.4)", "oklch(80% 0.033 254.4)", "oklch(95% 0.033 254.4)"]
+      },
+      "text-dim": {
+        "role": "neutral",
+        "displayName": "Dim Steel",
+        "tonalRamp": ["oklch(15% 0.034 254.4)", "oklch(25% 0.034 254.4)", "oklch(35% 0.034 254.4)", "oklch(45% 0.034 254.4)", "oklch(55% 0.034 254.4)", "oklch(65% 0.034 254.4)", "oklch(80% 0.034 254.4)", "oklch(95% 0.034 254.4)"]
+      },
+      "cyan": {
+        "role": "primary",
+        "displayName": "Control Cyan",
+        "tonalRamp": ["oklch(15% 0.124 200.9)", "oklch(25% 0.124 200.9)", "oklch(35% 0.124 200.9)", "oklch(45% 0.124 200.9)", "oklch(55% 0.124 200.9)", "oklch(65% 0.124 200.9)", "oklch(80% 0.124 200.9)", "oklch(95% 0.124 200.9)"]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Agent Blue",
+        "tonalRamp": ["oklch(15% 0.166 255.4)", "oklch(25% 0.166 255.4)", "oklch(35% 0.166 255.4)", "oklch(45% 0.166 255.4)", "oklch(55% 0.166 255.4)", "oklch(65% 0.166 255.4)", "oklch(80% 0.166 255.4)", "oklch(95% 0.166 255.4)"]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Review Amber",
+        "tonalRamp": ["oklch(15% 0.161 76.8)", "oklch(25% 0.161 76.8)", "oklch(35% 0.161 76.8)", "oklch(45% 0.161 76.8)", "oklch(55% 0.161 76.8)", "oklch(65% 0.161 76.8)", "oklch(80% 0.161 76.8)", "oklch(95% 0.161 76.8)"]
+      },
+      "orange": {
+        "role": "tertiary",
+        "displayName": "Evidence Orange",
+        "tonalRamp": ["oklch(15% 0.185 47.1)", "oklch(25% 0.185 47.1)", "oklch(35% 0.185 47.1)", "oklch(45% 0.185 47.1)", "oklch(55% 0.185 47.1)", "oklch(65% 0.185 47.1)", "oklch(80% 0.185 47.1)", "oklch(95% 0.185 47.1)"]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Enforcement Red",
+        "tonalRamp": ["oklch(15% 0.208 18.8)", "oklch(25% 0.208 18.8)", "oklch(35% 0.208 18.8)", "oklch(45% 0.208 18.8)", "oklch(55% 0.208 18.8)", "oklch(65% 0.208 18.8)", "oklch(80% 0.208 18.8)", "oklch(95% 0.208 18.8)"]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Outcome Green",
+        "tonalRamp": ["oklch(15% 0.126 162.7)", "oklch(25% 0.126 162.7)", "oklch(35% 0.126 162.7)", "oklch(45% 0.126 162.7)", "oklch(55% 0.126 162.7)", "oklch(65% 0.126 162.7)", "oklch(80% 0.126 162.7)", "oklch(95% 0.126 162.7)"]
+      },
+      "magenta": {
+        "role": "tertiary",
+        "displayName": "Contained Magenta",
+        "tonalRamp": ["oklch(15% 0.169 333.7)", "oklch(25% 0.169 333.7)", "oklch(35% 0.169 333.7)", "oklch(45% 0.169 333.7)", "oklch(55% 0.169 333.7)", "oklch(65% 0.169 333.7)", "oklch(80% 0.169 333.7)", "oklch(95% 0.169 333.7)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Sign-in Display", "purpose": "The sign-in story only; never a general application heading." },
+      "headline": { "displayName": "Operator Headline", "purpose": "Primary page names and major run context." },
+      "title": { "displayName": "Instrument Title", "purpose": "Panel headings, approval titles, and compact module names." },
+      "body": { "displayName": "Operational Body", "purpose": "Instructions, evidence summaries, and explanatory copy." },
+      "control": { "displayName": "Compact Control", "purpose": "Primary, secondary, deny, and approve actions." },
+      "navigation": { "displayName": "Rail Navigation", "purpose": "Readable fixed-rail destinations." },
+      "label": { "displayName": "Control Label", "purpose": "Uppercase headers, eyebrows, state captions, and compact metadata." },
+      "status": { "displayName": "Semantic Status", "purpose": "Badges, counts, and compact route states." },
+      "mono": { "displayName": "Verifiable Mono", "purpose": "Run IDs, tool keys, hashes, fingerprints, payloads, and structured values." },
+      "graph-label": { "displayName": "Graph Label", "purpose": "Renderer-safe node names and enforcement state labels." }
+    },
+    "shadows": [
+      { "name": "rail-separation", "value": "10px 0 28px #00000026", "purpose": "Separates the fixed rail without a bright edge." },
+      { "name": "command-bar-lift", "value": "0 9px 28px #00000024", "purpose": "Keeps the translucent command bar above scrolling evidence." },
+      { "name": "module-highlight", "value": "inset 0 1px #ffffff09", "purpose": "Adds a restrained machined edge to quiet modules." },
+      { "name": "approval-lift", "value": "0 14px 30px #00000034", "purpose": "Raises the explicit amber decision instrument." },
+      { "name": "graph-stage", "value": "0 18px 42px #18243f24", "purpose": "Separates the lineage canvas while route glows remain dominant." },
+      { "name": "dialog-focus", "value": "0 30px 90px #000000ad, inset 0 1px #ffffff10", "purpose": "Isolates modal decisions from the application ground." }
+    ],
+    "motion": [
+      { "name": "control-state", "value": "170ms ease", "purpose": "Color, border, and shadow response for buttons and compact controls." },
+      { "name": "spinner", "value": "1s linear infinite", "purpose": "The sole continuous loading rotation." },
+      { "name": "reduced-motion", "value": "animation-duration: 0.01ms; transition: none; scroll-behavior: auto", "purpose": "Removes nonessential motion when reduced motion is requested." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1550px" },
+      { "name": "compact-shell", "value": "1200px" },
+      { "name": "stacked-workspace", "value": "1080px" },
+      { "name": "tablet", "value": "1000px" },
+      { "name": "icon-rail", "value": "760px" },
+      { "name": "stacked-instruments", "value": "560px" },
+      { "name": "narrow", "value": "430px" },
+      { "name": "single-metric", "value": "390px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The next safe workflow action, rendered in Control Cyan.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span>New task</span></button>",
+      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 35px; padding: 8px 13px; border: 1px solid #6de5e6; border-radius: 7px; background: var(--cyan, #38d3dc); color: #031012; box-shadow: 0 7px 16px #38d3dc22, inset 0 1px #d9ffff80; font: 550 11px/1.2 Inter, \"Segoe UI\", Arial, sans-serif; cursor: pointer; transition: background-color 170ms ease, border-color 170ms ease, color 170ms ease, box-shadow 170ms ease; } .ds-button-primary:hover { background: #65e1e3; border-color: #9aeeee; box-shadow: 0 9px 22px #38d3dc31, inset 0 1px #ffffff9c; } .ds-button-primary:focus-visible { outline: 2px solid var(--cyan, #38d3dc); outline-offset: 3px; } .ds-button-primary:active { background: #31c2ca; box-shadow: inset 0 2px 5px #06181b48; }"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A reversible or supporting action on a quiet steel-framed surface.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">Verify chain</button>",
+      "css": ".ds-button-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 35px; padding: 8px 13px; border: 1px solid #2d3b4a; border-radius: 7px; background: #131d28; color: var(--text-2, #b1bdcb); box-shadow: inset 0 1px #ffffff0a; font: 550 11px/1.2 Inter, \"Segoe UI\", Arial, sans-serif; cursor: pointer; transition: background-color 170ms ease, border-color 170ms ease, color 170ms ease; } .ds-button-secondary:hover { background: #192633; border-color: #466072; color: var(--text, #f2f6fb); } .ds-button-secondary:focus-visible { outline: 2px solid var(--cyan, #38d3dc); outline-offset: 3px; } .ds-button-secondary:active { background: var(--surface-recessed, #0a1017); }"
+    },
+    {
+      "name": "Deny Action",
+      "kind": "button",
+      "refersTo": "button-deny",
+      "description": "The explicit refusal action for an exact reviewed operation.",
+      "html": "<button class=\"ds-button-deny\" type=\"button\">Deny</button>",
+      "css": ".ds-button-deny { display: inline-flex; align-items: center; justify-content: center; min-height: 35px; padding: 8px 13px; border: 1px solid #67303a; border-radius: 7px; background: #211117; color: #ff9ba6; font: 550 11px/1.2 Inter, \"Segoe UI\", Arial, sans-serif; cursor: pointer; transition: background-color 170ms ease, border-color 170ms ease, color 170ms ease; } .ds-button-deny:hover { background: #31151e; border-color: #a04050; color: #ffd9dd; } .ds-button-deny:focus-visible { outline: 2px solid var(--cyan, #38d3dc); outline-offset: 3px; } .ds-button-deny:active { background: #1b0d12; }"
+    },
+    {
+      "name": "Approve Once Action",
+      "kind": "button",
+      "refersTo": "button-approve",
+      "description": "The amber one-time consent action for an exact reviewed effect.",
+      "html": "<button class=\"ds-button-approve\" type=\"button\">Approve once</button>",
+      "css": ".ds-button-approve { display: inline-flex; align-items: center; justify-content: center; min-height: 35px; padding: 8px 13px; border: 1px solid #ffd071; border-radius: 7px; background: var(--amber, #ffb52c); color: #1b1000; box-shadow: 0 7px 17px #ffb52c24, inset 0 1px #fff4c280; font: 550 11px/1.2 Inter, \"Segoe UI\", Arial, sans-serif; cursor: pointer; transition: background-color 170ms ease, border-color 170ms ease, color 170ms ease, box-shadow 170ms ease; } .ds-button-approve:hover { background: #ffc85d; } .ds-button-approve:focus-visible { outline: 2px solid var(--cyan, #38d3dc); outline-offset: 3px; } .ds-button-approve:active { background: #e6a51f; box-shadow: inset 0 2px 5px #1b100033; }"
+    },
+    {
+      "name": "Recessed Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A compact operator field with a readable hint and cyan focus state.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Task instruction</span><textarea class=\"ds-field-control\" rows=\"3\" placeholder=\"Describe permitted files, recipients, and actions\"></textarea><small class=\"ds-field-hint\">Explicit restrictions become enforced contract rules.</small></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 7px; color: var(--text-2, #b1bdcb); font: 550 10px/1.5 Inter, \"Segoe UI\", Arial, sans-serif; } .ds-field-label { color: var(--text-2, #b1bdcb); } .ds-field-control { min-width: 0; resize: vertical; padding: 10px 11px; border: 1px solid var(--line-strong, #344557); border-radius: 7px; background: var(--surface-recessed, #0a1017); color: var(--text, #f2f6fb); box-shadow: inset 0 1px 3px #0000004a; font: 400 11px/1.7 Inter, \"Segoe UI\", Arial, sans-serif; caret-color: var(--cyan, #38d3dc); } .ds-field-control::placeholder { color: var(--text-3, #8190a3); } .ds-field-control:hover { border-color: #43596b; } .ds-field-control:focus-visible { border-color: var(--cyan, #38d3dc); box-shadow: 0 0 0 3px #38d3dc18, inset 0 1px 3px #0000004a; outline: 0; } .ds-field-hint { margin-top: -5px; color: var(--text-3, #8190a3); font: 400 8px/1.5 Inter, \"Segoe UI\", Arial, sans-serif; }"
+    },
+    {
+      "name": "Semantic Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-allow",
+      "description": "The stable allow, review, block, and contained-state vocabulary.",
+      "html": "<div class=\"ds-badge-set\"><span class=\"ds-badge ds-badge-allow\"><i></i>ALLOW</span><span class=\"ds-badge ds-badge-review\"><i></i>REVIEW</span><span class=\"ds-badge ds-badge-block\"><i></i>BLOCK</span><span class=\"ds-badge ds-badge-locked\"><i></i>LOCKED</span></div>",
+      "css": ".ds-badge-set { display: flex; flex-wrap: wrap; gap: 8px; } .ds-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border: 1px solid currentColor; border-radius: 999px; font: 600 8px/1.1 Inter, \"Segoe UI\", Arial, sans-serif; letter-spacing: 0.25px; white-space: nowrap; } .ds-badge i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.7; } .ds-badge-allow { color: #81e0ba; background: #10251e; border-color: #2d624d; } .ds-badge-review { color: #ffd078; background: #2b2112; border-color: #665027; } .ds-badge-block { color: #ff9ba6; background: #29131b; border-color: #72323f; } .ds-badge-locked { color: #c1adf3; background: #211a31; border-color: #4d3b6c; } .ds-badge:focus-within { outline: 2px solid var(--cyan, #38d3dc); outline-offset: 3px; }"
+    },
+    {
+      "name": "Active Rail Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "The fixed rail's quiet default and cyan active-state treatment.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><button class=\"ds-nav-item ds-nav-item-active\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M3 5.5L9 2l6 3.5L9 9zM3 9l6 3.5L15 9M3 12.5L9 16l6-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg><span>All runs</span><b class=\"ds-nav-count\">13</b></button><button class=\"ds-nav-item\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path d=\"M2 9h3l1.5-4 3 8 2-5 1.5 1H16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Run workspace</span></button></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 5px; width: 210px; padding: 8px; background: var(--bg-1, #090e15); font-family: Inter, \"Segoe UI\", Arial, sans-serif; } .ds-nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #93a3b7; font: 500 12px/1.2 Inter, \"Segoe UI\", Arial, sans-serif; text-align: left; cursor: pointer; } .ds-nav-item:hover { background: #111c27; border-color: #1c2b38; color: #d9e2ec; } .ds-nav-item:focus-visible { outline: 2px solid var(--cyan, #38d3dc); outline-offset: 3px; } .ds-nav-item-active { color: #eafcfb; background: linear-gradient(90deg, #16313a, #101b27 78%); border-color: #29434f; box-shadow: inset 1px 0 var(--cyan, #38d3dc), 0 8px 19px #00000028; } .ds-nav-item-active svg { color: var(--cyan, #38d3dc); filter: drop-shadow(0 0 7px #38d3dc66); } .ds-nav-count { margin-left: auto; padding: 1px 6px; border: 1px solid #304151; border-radius: 4px; background: #1b2a38; color: #b8cad7; font-size: 9px; font-weight: 500; }"
+    },
+    {
+      "name": "Quiet Instrument Panel",
+      "kind": "card",
+      "refersTo": "panel-quiet",
+      "description": "The default low-energy container for evidence, controls, and supporting content.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel-header\"><div><h2 class=\"ds-panel-title\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h2l1-3 2 6 2-5 1 2h4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Activity stream</h2><p class=\"ds-panel-subtitle\">Every tool proposal and its enforced outcome</p></div><span class=\"ds-panel-count\">2 calls</span></header><div class=\"ds-panel-body\">Quiet evidence and controls live here.</div></section>",
+      "css": ".ds-panel { overflow: hidden; border: 1px solid var(--line, #23303d); border-radius: 12px; background: linear-gradient(180deg, #111a24, #0e161f); color: var(--text-2, #b1bdcb); box-shadow: inset 0 1px #ffffff09; font-family: Inter, \"Segoe UI\", Arial, sans-serif; } .ds-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 21px; border-bottom: 1px solid var(--line-soft, #1a2530); background: #111a24; } .ds-panel-title { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text-2, #b1bdcb); font-size: 12px; font-weight: 650; } .ds-panel-title svg { color: var(--cyan, #38d3dc); } .ds-panel-subtitle { margin: 5px 0 0; color: var(--text-3, #8190a3); font-size: 10px; line-height: 1.5; } .ds-panel-count { padding: 4px 7px; border: 1px solid #344352; border-radius: 999px; background: #18222d; color: #adbac9; font-size: 8px; white-space: nowrap; } .ds-panel-body { min-height: 72px; padding: 20px 21px; color: var(--text-2, #b1bdcb); font-size: 11px; line-height: 1.7; } .ds-panel:focus-within { border-color: var(--cyan, #38d3dc); box-shadow: 0 0 0 3px #38d3dc18, inset 0 1px #ffffff09; }"
+    },
+    {
+      "name": "Exact-operation Approval",
+      "kind": "custom",
+      "refersTo": "approval-card",
+      "description": "The amber decision surface for a single reviewed effect.",
+      "html": "<article class=\"ds-approval\"><div class=\"ds-approval-top\"><div class=\"ds-approval-icon\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 21 21\" aria-hidden=\"true\"><path d=\"M10.5 2.5l7 13H3.5zM10.5 7v4.5M10.5 14.5v.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></div><div><span class=\"ds-approval-label\">Decision required</span><h2 class=\"ds-approval-title\">Review this operation</h2></div><span class=\"ds-approval-expiry\">0:42 remaining</span></div><div class=\"ds-approval-details\"><div><span>Tool</span><code>email.draftEmail</code></div><div><span>Risk</span><strong>MEDIUM</strong></div><div><span>Destination</span><strong>manager@company.local</strong></div></div><p class=\"ds-approval-effect\">Prepare an internal draft without sending it.</p><footer class=\"ds-approval-footer\"><span><svg width=\"11\" height=\"12\" viewBox=\"0 0 11 12\" aria-hidden=\"true\"><path d=\"M3 5V3a2.5 2.5 0 0 1 5 0v2M2 5h7v6H2z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg>Single use · exact operation only</span><div class=\"ds-approval-actions\"><button class=\"ds-approval-deny\" type=\"button\">Deny</button><button class=\"ds-approval-confirm\" type=\"button\">Approve once</button></div></footer></article>",
+      "css": ".ds-approval { padding: 21px 23px; border: 1px solid #60491f; border-radius: 12px; background: linear-gradient(145deg, #241d11, #121821 62%); color: var(--text-2, #b1bdcb); box-shadow: 0 14px 30px #00000034, inset 0 1px #ffdd8f10; font-family: Inter, \"Segoe UI\", Arial, sans-serif; } .ds-approval-top { display: flex; align-items: center; gap: 12px; } .ds-approval-icon { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid #6a5020; border-radius: 9px; background: #2a2111; color: var(--amber, #ffb52c); box-shadow: 0 8px 18px #00000047, 0 0 17px #ffb52c1a; } .ds-approval-label { display: block; margin-bottom: 3px; color: #d8aa51; font-size: 8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; } .ds-approval-title { margin: 0; color: #f1d9a8; font-size: 14px; } .ds-approval-expiry { margin-left: auto; color: #b7a27c; font-size: 9px; white-space: nowrap; } .ds-approval-details { display: flex; gap: 28px; margin: 19px 0 13px; padding: 15px 0; border-top: 1px solid #3c321e; border-bottom: 1px solid #3c321e; } .ds-approval-details span { display: block; margin-bottom: 5px; color: #b7a27c; font-size: 8px; } .ds-approval-details code, .ds-approval-details strong { color: #f1d9a8; font-size: 10px; font-weight: 500; overflow-wrap: anywhere; } .ds-approval-effect { margin: 0; color: #c7b99f; font-size: 11px; line-height: 1.8; } .ds-approval-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 19px; padding-top: 17px; border-top: 1px solid #3c321e; } .ds-approval-footer > span { display: flex; align-items: center; gap: 6px; color: #b7a27c; font-size: 8px; } .ds-approval-actions { display: flex; gap: 9px; } .ds-approval-deny, .ds-approval-confirm { min-height: 33px; padding: 8px 13px; border-radius: 7px; font: 550 10px/1.2 Inter, \"Segoe UI\", Arial, sans-serif; cursor: pointer; } .ds-approval-deny { border: 1px solid #67303a; background: #211117; color: #ff9ba6; } .ds-approval-confirm { border: 1px solid #ffd071; background: var(--amber, #ffb52c); color: #1b1000; } .ds-approval-deny:hover { background: #31151e; border-color: #a04050; color: #ffd9dd; } .ds-approval-confirm:hover { background: #ffc85d; } .ds-approval-deny:focus-visible, .ds-approval-confirm:focus-visible { outline: 2px solid var(--cyan, #38d3dc); outline-offset: 3px; }"
+    },
+    {
+      "name": "Graph Route Status",
+      "kind": "custom",
+      "refersTo": "graph-route-status",
+      "description": "The graph-only suspicion, enforcement, and evidence-route language.",
+      "html": "<section class=\"ds-graph-status\"><header class=\"ds-graph-status-header\"><div><h2>Data lineage &amp; enforcement</h2><p>Observed evidence, inferred dependencies, and proposals stopped before execution</p></div><div class=\"ds-graph-pills\"><span class=\"ds-graph-pill ds-graph-pill-review\">Injection suspected</span><span class=\"ds-graph-pill ds-graph-pill-block\">1 blocked route</span></div></header><div class=\"ds-graph-stage\"><div class=\"ds-route ds-route-observed\"></div><div class=\"ds-route ds-route-inferred\"></div><div class=\"ds-route ds-route-blocked\"></div></div><footer class=\"ds-graph-legend\"><span><i class=\"ds-legend-line ds-legend-observed\"></i>Observed evidence</span><span><i class=\"ds-legend-line ds-legend-inferred\"></i>Inferred dependency</span><span><i class=\"ds-legend-line ds-legend-blocked\"></i>Blocked before execution</span><em>Patterns show evidence—not proof of causality.</em></footer></section>",
+      "css": ".ds-graph-status { overflow: hidden; border-radius: 12px; background: #0b1018; color: var(--text, #f2f6fb); box-shadow: 0 18px 42px #18243f24; font-family: Inter, \"Segoe UI\", Arial, sans-serif; } .ds-graph-status-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 21px; border-bottom: 1px solid #293240; background: #111720; } .ds-graph-status-header h2 { margin: 0; color: #f3f6fb; font-size: 13px; } .ds-graph-status-header p { margin: 5px 0 0; color: #9aa8ba; font-size: 10px; } .ds-graph-pills { display: flex; gap: 8px; } .ds-graph-pill { padding: 6px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: 8px; font-weight: 700; letter-spacing: 0.35px; white-space: nowrap; } .ds-graph-pill-review { border-color: #665024; background: #251f12; color: #f5c86e; } .ds-graph-pill-block { border-color: #71313c; background: #27151c; color: #ff9aa5; } .ds-graph-stage { position: relative; height: 120px; overflow: hidden; background: radial-gradient(circle at 48% 45%, #1b2632 0, #101720 47%, #080c12 100%); } .ds-graph-stage::before { content: \"\"; position: absolute; inset: -60%; background-image: linear-gradient(#7c89982e 1px, transparent 1px), linear-gradient(90deg, #7c89982e 1px, transparent 1px); background-size: 38px 38px; transform: perspective(780px) rotateX(55deg) rotateZ(-8deg) scale(1.48); transform-origin: 50% 48%; } .ds-route { position: absolute; z-index: 1; left: 12%; right: 12%; height: 0; } .ds-route-observed { top: 34%; border-top: 3px solid var(--orange, #ff7926); box-shadow: 0 0 7px #ff5b1866; transform: rotate(-4deg); } .ds-route-inferred { top: 55%; border-top: 2px dotted #8ea5be; transform: rotate(3deg); } .ds-route-blocked { top: 74%; border-top: 3px dashed var(--red, #ff5264); box-shadow: 0 0 7px #ff253f55; transform: rotate(-2deg); } .ds-graph-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; min-height: 46px; padding: 11px 18px; border-top: 1px solid #252d39; background: #090d13; color: #a8b4c5; font-size: 9px; } .ds-graph-legend span { display: flex; align-items: center; gap: 7px; } .ds-graph-legend em { margin-left: auto; color: #78869a; font-size: 8px; font-style: normal; } .ds-legend-line { width: 22px; border-top: 2px solid; } .ds-legend-observed { border-color: var(--orange, #ff7926); box-shadow: 0 0 7px #ff5b1866; } .ds-legend-inferred { border-color: #8ea5be; border-top-style: dotted; } .ds-legend-blocked { border-color: var(--red, #ff5264); border-top-style: dashed; box-shadow: 0 0 7px #ff253f55; } .ds-graph-status:focus-within { outline: 3px solid var(--cyan, #38d3dc); outline-offset: -4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Local Neon Security Control Board",
+    "overview": "AgentScope is a compact operator environment where every surface helps a reviewer trace the route from task boundary to proposal, evidence, decision, and outcome. It should feel like a local control room: deliberate, inspectable, and technically alert rather than theatrical.\n\nGraphite-black ground, raised near-black modules, crisp steel borders, compact workhorse type, and a fixed rail-and-command-bar frame create the durable world. The lineage graph is the sole high-energy surface, using perspective measurement grids, luminous route states, and pseudo-dimensional security tiles; every other page remains a quiet instrument that supports scanning and judgment.\n\nSemantic color is operational language, not decoration. Cyan marks active or observed control, blue identifies agent-origin signals, amber and orange carry suspicion and evidence, red marks blocked enforcement, green marks favorable completion, and magenta is reserved for contained intent that never reached its destination.",
+    "keyCharacteristics": [
+      "Graphite-black application ground with restrained measurement texture.",
+      "Quiet, raised operator modules framed by steel borders.",
+      "Compact Inter workhorse type with monospace identifiers and data.",
+      "One consistent semantic state language from navigation through audit evidence.",
+      "A single expressive lineage graph surrounded by low-energy instruments.",
+      "Responsive density that preserves labels, evidence, and action context."
+    ],
+    "rules": [
+      { "name": "The State Color Is Evidence Rule", "body": "A signal hue must communicate an actual control, source, review, enforcement, outcome, or containment state; never spend it as generic decoration.", "section": "colors" },
+      { "name": "The One High-Energy Surface Rule", "body": "Strong glow, perspective grids, and pseudo-dimensional tiles belong to the live lineage graph; application ground may carry only a faint measurement grid, and ordinary panels stay quiet.", "section": "colors" },
+      { "name": "The No Dimmer Than Dim Rule", "body": "`colors.text-dim` is the lowest intended text tier, while placeholders use `colors.text-3`; do not introduce weaker metadata colors on the graphite ground.", "section": "colors" },
+      { "name": "The Workhorse Type Rule", "body": "Keep Inter as the compact interface voice and reserve display scale for the sign-in story; hierarchy comes from disciplined size, weight, and spacing rather than a decorative typeface.", "section": "typography" },
+      { "name": "The Structured Data Rule", "body": "Use monospace only when character alignment or machine-readable structure improves verification, never as a blanket cyber aesthetic.", "section": "typography" },
+      { "name": "The Grounded Grid Rule", "body": "Use grids only on application ground and true graph or measurement surfaces. A grid is environmental structure here, not a reusable card background.", "section": "layout" },
+      { "name": "The Quiet by Default Rule", "body": "Panels earn separation through tone, border, and a restrained inset edge; a strong shadow or glow appears only for a modal, explicit decision, or live graph state.", "section": "elevation" },
+      { "name": "The Controlled Radius Rule", "body": "Corners soften handling and grouping without becoming bubbly; reserve pills for status, counts, and compact state controls.", "section": "shapes" },
+      { "name": "The State Before Ornament Rule", "body": "Every component treatment must make the operator's next decision, the enforced outcome, or the evidence provenance easier to read before it adds atmosphere.", "section": "components" }
+    ],
+    "dos": [
+      "**Do** keep the lineage graph as the sole high-energy surface and let surrounding instruments stay quiet.",
+      "**Do** use the faint grid on application ground and true graph or measurement planes where it reinforces orientation.",
+      "**Do** preserve semantic color meaning across buttons, badges, routes, metrics, approvals, and audit outcomes.",
+      "**Do** use `colors.text-dim` as the lowest metadata tier and `colors.text-3` for placeholders.",
+      "**Do** keep Inter as the compact workhorse and monospace for verifiable machine-shaped data.",
+      "**Do** preserve the 67px icon rail, 2×2 run statistics, single-column tools, and labeled stacked evaluation fields on small screens.",
+      "**Do** honor the 2px cyan focus ring and reduced-motion behavior in every new interactive pattern."
+    ],
+    "donts": [
+      "**Don't** spread glow, perspective grids, pseudo-3D tiles, or neon decoration across ordinary panels.",
+      "**Don't** use signal colors without a real control, evidence, review, enforcement, outcome, or containment meaning.",
+      "**Don't** repurpose magenta for generic emphasis; it is reserved for locked, ghosted, or contained state.",
+      "**Don't** introduce metadata or placeholder text darker than the implemented contrast floor.",
+      "**Don't** replace the dense operator rhythm with oversized marketing cards or decorative display typography.",
+      "**Don't** collapse evaluation or audit evidence into unlabeled values on narrow screens."
+    ]
+  }
+}

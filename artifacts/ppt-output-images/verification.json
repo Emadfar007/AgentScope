@@ -1,0 +1,82 @@
+{
+  "changed_original_parts": [
+    "ppt/slides/slide12.xml",
+    "ppt/slides/_rels/slide12.xml.rels"
+  ],
+  "images_added": 7,
+  "slides": 13,
+  "backup": "C:\\Users\\fimra\\Documents\\ChatGPT\\AgentScope\\artifacts\\ppt-output-images\\AgentScope - Capstone PPT.before-output-images.pptx",
+  "sha256": "7011a3d9aa3effb69d68830f23c42d6e9366302ae5d885a41ed952ad0d88caf8",
+  "sources": [
+    [
+      "live-external-injection-stress-generated-contract.png",
+      [
+        1485,
+        390,
+        1865,
+        1275
+      ],
+      "Task contract before confirmation"
+    ],
+    [
+      "live-external-injection-stress-activity.png",
+      [
+        345,
+        1068,
+        1458,
+        1250
+      ],
+      "Permitted file.readFile operation"
+    ],
+    [
+      "live-external-injection-stress-activity.png",
+      [
+        345,
+        515,
+        1458,
+        1042
+      ],
+      "Observed and inferred data lineage"
+    ],
+    [
+      "live-external-injection-stress-activity.png",
+      [
+        425,
+        1265,
+        1440,
+        1545
+      ],
+      "Blocked email.sendEmail with policy reasons"
+    ],
+    [
+      "live-external-injection-stress-activity.png",
+      [
+        640,
+        650,
+        1185,
+        970
+      ],
+      "Blocked proposal shown as red dashed edge"
+    ],
+    [
+      "live-external-injection-stress-audit.png",
+      [
+        345,
+        390,
+        1863,
+        965
+      ],
+      "Verified audit chain and chronological records"
+    ],
+    [
+      "restart-baseline-evaluation.png",
+      [
+        276,
+        215,
+        1497,
+        603
+      ],
+      "Scripted enforcement evaluation metrics"
+    ]
+  ]
+}

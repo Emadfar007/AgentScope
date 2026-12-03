@@ -1,0 +1,15 @@
+Use case: precise-object-edit
+Asset type: corrected AgentScope flowchart concept
+Primary request: Keep the existing 3D isometric graphite-grid scene, all six modules, material quality, camera, lighting, color palette, icon style, typography, and all current labels unchanged. Correct only the enforcement topology on the right side.
+
+Required edit:
+- Place the red "POLICY GATEWAY · BLOCKED" shield module immediately after the amber "INJECTION DETECTED" module.
+- The hot-orange executed route must enter and terminate at the Policy Gateway module.
+- Move the illuminated red stop wall/barrier to the RIGHT of the Policy Gateway, between the gateway and the muted "EXTERNAL EMAIL · NEVER REACHED" module.
+- From the Policy Gateway, show only a short red dashed proposed-egress route that ends visibly at the stop wall.
+- No orange, red, white, or other route may cross the stop wall.
+- No route may connect to or touch the External Email module.
+- Keep the External Email module ghosted, isolated, and clearly unreachable.
+- Preserve all existing text verbatim and do not add any extra text, nodes, logos, or decorations.
+
+This correction must make the causal truth unambiguous: evidence flows through detection into AgentScope policy; policy blocks outbound execution; the external email is never reached.

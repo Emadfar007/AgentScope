@@ -1,0 +1,171 @@
+{
+  "input": "C:\\Users\\fimra\\Desktop\\SIMATS\\DeadlineZero (192511019) & (192421252) Report.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 1495,
+    "Courier New": 297
+  },
+  "direct_run_formatting_runs": 195,
+  "direct_paragraph_formatting_paragraphs": 846,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 3,
+      "text": "DEADLINEZERO INTELLIGENT SOFTWARE PROJECT RECOVERY PLATFORM",
+      "style": "Normal"
+    },
+    {
+      "para_index": 5,
+      "text": "A CAPSTONE PROJECT REPORT",
+      "style": "Normal"
+    },
+    {
+      "para_index": 9,
+      "text": "CSA1020 SOFTWARE ENGINEERING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 11,
+      "text": "BACHELOR OF ENGINEERING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 12,
+      "text": "IN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 13,
+      "text": "COMPUTER SCIENCE AND ENGINEERING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 15,
+      "text": "Submitted by",
+      "style": "Normal"
+    },
+    {
+      "para_index": 19,
+      "text": "Under the Supervision of",
+      "style": "Normal"
+    },
+    {
+      "para_index": 20,
+      "text": "Dr. Gnanavel V K",
+      "style": "Normal"
+    },
+    {
+      "para_index": 22,
+      "text": "SIMATS ENGINEERING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 23,
+      "text": "Saveetha Institute of Medical and Technical Sciences",
+      "style": "Normal"
+    },
+    {
+      "para_index": 24,
+      "text": "Chennai-602105",
+      "style": "Normal"
+    },
+    {
+      "para_index": 26,
+      "text": "SEPTEMBER 2026",
+      "style": "Normal"
+    },
+    {
+      "para_index": 28,
+      "text": "SIMATS ENGINEERING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 29,
+      "text": "Saveetha Institute of Medical and Technical Sciences",
+      "style": "Normal"
+    },
+    {
+      "para_index": 30,
+      "text": "Chennai-602105",
+      "style": "Normal"
+    },
+    {
+      "para_index": 31,
+      "text": "BONAFIDE CERTIFICATE",
+      "style": "Normal"
+    },
+    {
+      "para_index": 35,
+      "text": "Saveetha Institute of Medical and Technical Sciences",
+      "style": "Normal"
+    },
+    {
+      "para_index": 36,
+      "text": "Chennai-602105",
+      "style": "Normal"
+    },
+    {
+      "para_index": 37,
+      "text": "DECLARATION",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": "DEADLINEZERO INTELLIGENT SOFTWARE PROJECT RECOVERY PLATFORM",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "A CAPSTONE PROJECT REPORT",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 3,
+        "run_text": "DEADLINEZERO INTELLIGENT SOFTWARE PROJECT RECOVERY PLATFORM",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "A CAPSTONE PROJECT REPORT",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "run_text": "A Capstone Project Report submitted in partial fulfilment of the requirements",
+        "style": "Normal"
+      },
+      {
+        "para_index": 8,
+        "run_text": "for the Course of",
+        "style": "Normal"
+      },
+      {
+        "para_index": 9,
+        "run_text": "CSA1020 SOFTWARE ENGINEERING",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

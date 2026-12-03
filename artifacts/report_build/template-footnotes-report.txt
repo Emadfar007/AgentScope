@@ -1,0 +1,4 @@
+[document.xml] footnoteReferences=0 ids=[]
+[document.xml] endnoteReferences=0 ids=[]
+[word/footnotes.xml] MISSING
+[word/endnotes.xml] MISSING
